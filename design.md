@@ -158,7 +158,7 @@ Height (scrolled):  60px
 Background (default): transparent
 Background (scrolled): rgba(6,6,8,0.92) + backdrop-filter: blur(20px)
 Border (scrolled):  1px solid --border
-Logo font:          Bebas Neue, 22px, ls: 0.12em
+Logo font:          Eurostile Extended Black (self-hosted: public/fonts/eurostile-extended-black.woff2), uppercase, followed by a red full stop (#c9382a): "MACROVIEW." Header shows the wordmark only, no logo mark.
 Nav links:          Space Mono, 11px, ls: 0.12em, UPPERCASE
 CTA button:         Space Mono, 11px — bg: --white, color: --black
 Transition:         background 0.4s ease, padding 0.4s ease

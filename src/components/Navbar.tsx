@@ -18,7 +18,7 @@ export const Navbar = ({ scrolled }: NavbarProps) => (
           scrollToSection("hero");
         }}
       >
-        <span className="funnel-brand"><img src="/brand/macroview.png" alt="" width="40" height="40" /><Wordmark /></span>
+        <span className="funnel-brand"><Wordmark /></span>
       </a>
 
       <div className="funnel-nav-actions"><a className="funnel-btn funnel-btn-sm funnel-btn-ghost whatsapp-contact" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><IconWhatsApp />Contact me on WhatsApp</a><BookCallButton size="sm" /></div>
