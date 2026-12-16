@@ -1869,6 +1869,7 @@ span.funnel-wordmark {
   color: #fff;
 }
 
+span.funnel-wordmark .funnel-wordmark-dot { color: var(--f-accent, #c9382a); letter-spacing: 0; margin-left: -0.1em; }
 .funnel-brand { display: inline-flex; align-items: center; gap: 10px; }
 .funnel-client-portrait { position: relative; display: block; width: 48px; height: 48px; flex-shrink: 0; overflow: hidden; border-radius: 50%; }
 .funnel-client-portrait img { position: absolute; width: 164px; max-width: none; height: auto; left: -5px; top: -6px; }

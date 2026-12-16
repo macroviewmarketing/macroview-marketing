@@ -16,6 +16,7 @@ describe("<Navbar>", () => {
     const { container } = renderNavbar(false);
     expect(container.querySelector(".funnel-wordmark")).toHaveTextContent("Macroview");
     expect(container.querySelector(".funnel-brand img")).toBeNull();
+    expect(container.querySelector(".funnel-wordmark .funnel-wordmark-dot")).toHaveTextContent(".");
   });
 
   it("offers WhatsApp next to Book a Call", () => {
