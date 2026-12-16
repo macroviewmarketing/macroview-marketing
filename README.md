@@ -25,9 +25,9 @@ The official marketing site for **Macroview Digital Marketing Services**, a cont
 ## Contact
 
 - Email — macroviewdigital@gmail.com
-- Phone — +63 949 463 4459
+- WhatsApp / Book a call — via the buttons on the site
 - LinkedIn — https://www.linkedin.com/company/macroviewdigital/
-- Studio — Philippines (UTC+8)
+- Studio — Talisay City, Negros Occidental, Philippines (UTC+8)
 
 ---
 

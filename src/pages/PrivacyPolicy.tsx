@@ -1,5 +1,5 @@
 import { LegalLayout } from "@/components/LegalLayout";
-import { BOOKING_EMAIL, BUSINESS_ADDRESS, TRADE_NAME } from "@/data/config";
+import { BOOKING_EMAIL, BUSINESS_LOCATION, TRADE_NAME } from "@/data/config";
 
 const PrivacyPolicy = () => (
   <LegalLayout title="Privacy Policy" updated="September 4, 2026">
@@ -96,7 +96,7 @@ const PrivacyPolicy = () => (
     <p>
       {TRADE_NAME}
       <br />
-      {BUSINESS_ADDRESS}
+      {BUSINESS_LOCATION}
       <br />
       <a href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a>
     </p>

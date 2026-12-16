@@ -14,21 +14,24 @@ export const BOOKING_URL: string | null = "https://calendly.com/macroviewmarketi
 /** Where every "Book a Call" button on the site points. */
 export const BOOK_CALL_URL = BOOKING_URL ?? GMAIL_COMPOSE_URL;
 
-export const PHONE_DISPLAY = "+63 949 463 4459";
-export const PHONE_TEL = "+639494634459";
+/**
+ * WhatsApp number, used only to build WHATSAPP_URL.
+ * Kept out of visible page text for privacy: the site never prints it or links it via tel:.
+ */
+const WHATSAPP_NUMBER = "639494634459";
 
 export const LINKEDIN_URL = "https://www.linkedin.com/company/macroviewdigital/";
 
 export const INSTAGRAM_HANDLE = "@macroview.marc";
 export const INSTAGRAM_URL = "https://www.instagram.com/macroview.marc/";
-export const WHATSAPP_URL = `https://wa.me/${PHONE_TEL.replace(/\D/g, "")}`;
+export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 
 export const LOCATION = "Philippines";
 export const TIMEZONE = "Asia/Manila";
 export const UTC_OFFSET = "UTC+8";
 
-/** Registered business address (per DTI/BIR Certificate of Registration). */
-export const BUSINESS_ADDRESS = "Bangga Aton, Zone 2, 6115 City of Talisay, Negros Occidental, Philippines";
+/** Public business location. City and province only: the full registered street address is kept off the site for privacy. */
+export const BUSINESS_LOCATION = "Talisay City, Negros Occidental";
 
 /** Registered trade name (DTI Business Name No. 7180861). */
 export const TRADE_NAME = "Macroview Digital Marketing Services";

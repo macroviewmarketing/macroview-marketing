@@ -2,8 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   BOOKING_EMAIL,
   GMAIL_COMPOSE_URL,
-  PHONE_DISPLAY,
-  PHONE_TEL,
+  WHATSAPP_URL,
   LINKEDIN_URL,
   LOCATION,
   TIMEZONE,
@@ -28,13 +27,8 @@ describe("config", () => {
     expect(GMAIL_COMPOSE_URL).toContain("su=");
   });
 
-  it("phone display and tel formats are consistent", () => {
-    expect(PHONE_DISPLAY).toBe("+63 949 463 4459");
-    expect(PHONE_TEL).toBe("+639494634459");
-    // tel link must be digits-only after the leading +
-    expect(PHONE_TEL.slice(1)).toMatch(/^\d+$/);
-    // display digits should equal tel digits
-    expect(PHONE_DISPLAY.replace(/\D/g, "")).toBe(PHONE_TEL.replace(/\D/g, ""));
+  it("WhatsApp link is a wa.me URL with a digits-only number", () => {
+    expect(WHATSAPP_URL).toMatch(/^https:\/\/wa\.me\/\d+$/);
   });
 
   it("LinkedIn URL points to the company page", () => {

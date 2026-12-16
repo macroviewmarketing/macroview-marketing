@@ -4,11 +4,10 @@ import { MemoryRouter } from "react-router-dom";
 import { Footer } from "./Footer";
 import {
   BOOKING_EMAIL,
-  BUSINESS_ADDRESS,
+  BOOK_CALL_URL,
+  BUSINESS_LOCATION,
   INSTAGRAM_URL,
   LINKEDIN_URL,
-  PHONE_DISPLAY,
-  PHONE_TEL,
   WHATSAPP_URL,
 } from "@/data/config";
 
@@ -20,14 +19,21 @@ describe("<Footer>", () => {
     expect(screen.getByRole("link", { name: BOOKING_EMAIL })).toHaveAttribute("href", `mailto:${BOOKING_EMAIL}`);
   });
 
-  it("links the phone via tel:", () => {
+  it("does not print a phone number or tel: link", () => {
+    const { container } = render(<Footer />);
+    expect(container.querySelector('a[href^="tel:"]')).toBeNull();
+    expect(container.textContent).not.toMatch(/\+?63[\s\d]{9,}/);
+  });
+
+  it("offers WhatsApp and Book a Call links instead of a phone number", () => {
     render(<Footer />);
-    expect(screen.getByRole("link", { name: PHONE_DISPLAY })).toHaveAttribute("href", `tel:${PHONE_TEL}`);
+    expect(screen.getByRole("link", { name: "WhatsApp" })).toHaveAttribute("href", WHATSAPP_URL);
+    expect(screen.getByRole("link", { name: "Book a Call" })).toHaveAttribute("href", BOOK_CALL_URL);
   });
 
   it("links WhatsApp, Instagram and LinkedIn in new tabs", () => {
     render(<Footer />);
-    expect(screen.getByRole("link", { name: /whatsapp/i })).toHaveAttribute("href", WHATSAPP_URL);
+    expect(screen.getByRole("link", { name: /message us on whatsapp/i })).toHaveAttribute("href", WHATSAPP_URL);
     expect(screen.getByRole("link", { name: /instagram/i })).toHaveAttribute("href", INSTAGRAM_URL);
     const linkedin = screen.getByRole("link", { name: /linkedin/i });
     expect(linkedin).toHaveAttribute("href", LINKEDIN_URL);
@@ -41,9 +47,11 @@ describe("<Footer>", () => {
     expect(screen.getByRole("link", { name: "Refunds" })).toHaveAttribute("href", "/refund-policy");
   });
 
-  it("shows the registered business address", () => {
-    render(<Footer />);
-    expect(screen.getByText(BUSINESS_ADDRESS)).toBeInTheDocument();
+  it("shows only the city and province, not a street address", () => {
+    const { container } = render(<Footer />);
+    expect(screen.getByText("Talisay City, Negros Occidental")).toBeInTheDocument();
+    expect(BUSINESS_LOCATION).toBe("Talisay City, Negros Occidental");
+    expect(container.textContent).not.toMatch(/Bangga|Zone 2|6115/i);
   });
 
   it("displays the current year in the copyright line", () => {
