@@ -1,5 +1,5 @@
 import { LegalLayout } from "@/components/LegalLayout";
-import { BOOKING_EMAIL, BUSINESS_ADDRESS, LEGAL_ENTITY_NAME, TRADE_NAME } from "@/data/config";
+import { BOOKING_EMAIL, BUSINESS_LOCATION, LEGAL_ENTITY_NAME, TRADE_NAME } from "@/data/config";
 
 const TermsAndConditions = () => (
   <LegalLayout title="Terms &amp; Conditions" updated="September 4, 2026">
@@ -101,7 +101,7 @@ const TermsAndConditions = () => (
     <p>
       {TRADE_NAME}
       <br />
-      {BUSINESS_ADDRESS}
+      {BUSINESS_LOCATION}
       <br />
       <a href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a>
     </p>

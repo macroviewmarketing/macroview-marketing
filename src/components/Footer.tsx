@@ -4,11 +4,9 @@ import {
   BOOKING_EMAIL,
   BOOK_CALL_URL,
   BRAND_NAME,
-  BUSINESS_ADDRESS,
+  BUSINESS_LOCATION,
   INSTAGRAM_URL,
   LINKEDIN_URL,
-  PHONE_DISPLAY,
-  PHONE_TEL,
   WHATSAPP_URL,
 } from "@/data/config";
 import { IconWhatsApp } from "@/components/shared/SocialIcons";
@@ -56,10 +54,10 @@ export const Footer = () => {
           <span>
             <a href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a>
             {" · "}
-            <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp</a>
           </span>
         </div>
-        <p className="mt-3 text-center text-[11px] leading-relaxed text-[var(--f-dim)] sm:text-left">{BUSINESS_ADDRESS}</p>
+        <p className="mt-3 text-center text-[11px] leading-relaxed text-[var(--f-dim)] sm:text-left">{BUSINESS_LOCATION}</p>
       </div>
     </footer>
   );
