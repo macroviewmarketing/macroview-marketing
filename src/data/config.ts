@@ -1,6 +1,6 @@
 export const BRAND_NAME = "Macroview";
 
-export const BOOKING_EMAIL = "macroviewdigital@gmail.com";
+export const BOOKING_EMAIL = "macroviewmarketing@gmail.com";
 
 export const GMAIL_COMPOSE_URL =
   `https://mail.google.com/mail/?view=cm&to=${BOOKING_EMAIL}&su=Book%20a%20Call%20%E2%80%94%20Macroview`;

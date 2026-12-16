@@ -17,7 +17,7 @@ import { STATS, ENGINE_STEPS, VIDEO_TESTIMONIALS } from "./funnel";
 
 describe("config", () => {
   it("BOOKING_EMAIL matches expected gmail", () => {
-    expect(BOOKING_EMAIL).toBe("macroviewdigital@gmail.com");
+    expect(BOOKING_EMAIL).toBe("macroviewmarketing@gmail.com");
     expect(BOOKING_EMAIL).toMatch(/^[^@\s]+@[^@\s]+\.[^@\s]+$/);
   });
 
