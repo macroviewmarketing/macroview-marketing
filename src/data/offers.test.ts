@@ -11,7 +11,7 @@ describe("public offers", () => {
     ONE_OFFS.forEach(o => {
       const url = new URL(inquiryUrl(o.name));
       expect(url.protocol).toBe("mailto:");
-      expect(url.pathname).toBe("macroviewdigital@gmail.com");
+      expect(url.pathname).toBe("macroviewmarketing@gmail.com");
       expect(url.searchParams.get("subject")).toBe(`Inquiry: ${o.name}`);
     });
   });

@@ -24,7 +24,7 @@ The official marketing site for **Macroview Digital Marketing Services**, a cont
 
 ## Contact
 
-- Email — macroviewdigital@gmail.com
+- Email — macroviewmarketing@gmail.com
 - WhatsApp / Book a call — via the buttons on the site
 - LinkedIn — https://www.linkedin.com/company/macroviewdigital/
 - Studio — Talisay City, Negros Occidental, Philippines (UTC+8)
