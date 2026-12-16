@@ -1,366 +1,145 @@
-# design.md — MacroView Digital Design System
-> **Aesthetic Direction:** Cinematic Editorial Dark — Premium broadcast studio meets high-fashion editorial. Every pixel earns its place.
+# design.md: Macroview design system
+
+> **Direction:** black, minimal, one red accent, one repeated pill CTA. The funnel CSS notes that it is modelled on lastshotmedia.net.
+>
+> This file describes the **live** site as of 2026-12-16 (wordmark update, PR #15). The source of truth is `src/index.css` (the `FUNNEL PAGE` block, `--f-*` variables) and `src/components/`. If they disagree with this file, the code wins, so update this file to match.
 
 ---
 
-## 01 · CONCEPT & PHILOSOPHY
+## 01 · Brand and wordmark
 
-MacroView Digital sits at the intersection of **creative production** and **personal brand growth**. The visual language must communicate:
-
-- **Authority** — This is not a freelancer. This is a studio.
-- **Precision** — Frame-perfect. Nothing accidental.
-- **Momentum** — Motion, velocity, forward thrust.
-- **Exclusivity** — Not for everyone. Built for serious creators.
-
-**The One Unforgettable Thing:** When a visitor lands, they feel like they've entered a high-end broadcast control room — dark, atmospheric, exact, powerful.
-
----
-
-## 02 · COLOR SYSTEM
-
-```
-/* ─── CORE PALETTE ─────────────────────────────── */
---black:        #060608;   /* True void base */
---deep:         #0b0c10;   /* Section alternate bg */
---surface:      #111318;   /* Card / panel bg */
---surface-2:    #161820;   /* Elevated card state */
---border:       #1e2028;   /* Structural dividers */
---border-glow:  #2a2d3a;   /* Hover border state */
---muted:        #3a3d4a;   /* Disabled / inactive */
---dim:          #6b6f7e;   /* Secondary text */
---text:         #c8cad4;   /* Body text */
---white:        #eeeef2;   /* Primary text / headings */
-
-/* ─── ACCENT PALETTE ────────────────────────────── */
---blue:         #4f8cff;   /* Primary accent */
---blue-dim:     #2d5acc;   /* Darker blue variant */
---blue-glow:    rgba(79,140,255,0.18);
---blue-fog:     rgba(79,140,255,0.06);
---cyan:         #00d4ff;   /* Live / active indicators */
---cyan-glow:    rgba(0,212,255,0.15);
-
-/* ─── SEMANTIC ───────────────────────────────────── */
---success:      #00c97b;
---warning:      #f5a623;
---danger:       #ff4757;
-```
-
-### Color Usage Rules
-
-| Context | Token |
-|---|---|
-| Page backgrounds (alternating) | `--black` → `--deep` → `--black` |
-| Card / panel backgrounds | `--surface` |
-| All borders (default) | `--border` |
-| Primary CTA background | `--white` |
-| Primary CTA text | `--black` |
-| Active accent / highlight | `--blue` |
-| Live/status indicators | `--cyan` |
-| Body copy | `--text` |
-| Secondary / helper text | `--dim` |
-| Headings | `--white` |
-
-**Never** mix `--blue` and `--cyan` on the same element. They're distinct signals — blue = brand, cyan = live/active.
+- The wordmark is **MACROVIEW.**: uppercase, followed by a **red full stop**.
+- Font: **Eurostile Extended Black** (900), letter-spacing `0.14em`, white. Size is 15px, or 12px in the nav on small screens.
+- The dot uses `--f-accent` (#c9382a), with `letter-spacing: 0; margin-left: -0.1em` so it sits close to the W. It is `aria-hidden`, so screen readers say "Macroview".
+- Component: `src/components/Wordmark.tsx`, used in the nav, footer and legal-page header.
+- **No logo mark or icon** next to the wordmark. The header shows the wordmark alone.
+- In running copy, write the name as "Macroview", without the dot.
+- Font file: `public/fonts/eurostile-extended-black.woff2`, self-hosted with `font-display: swap` and a Montserrat fallback.
+  - It was converted from Marc's installed TTF, a 1991 Digital Typeface Corp. version of Eurostile whose licence flag is "Restricted (no embedding)". Marc chose to ship it.
+  - Its corrupt cmap was rebuilt from glyph names during conversion. Replace it with a licensed Eurostile webfont if one is bought.
 
 ---
 
-## 03 · TYPOGRAPHY
-
-### Font Stack
+## 02 · Colour
 
 ```css
-/* Display — For headlines, section titles, stat numbers */
-font-family: 'Bebas Neue', sans-serif;
-/* → Tall, compressed, cinematic. Non-negotiable for H1s. */
-
-/* Body — For paragraphs, descriptions, UI labels */
-font-family: 'DM Sans', sans-serif;
-/* → Clean, warm, readable at small sizes. */
-
-/* Mono — For tags, labels, counters, navigation, UI chrome */
-font-family: 'Space Mono', monospace;
-/* → Technical precision. Used sparingly to add credibility. */
+/* src/index.css, :root (funnel block) */
+--f-accent:   #c9382a;  /* brand red: eyebrows, highlights, wordmark dot, FAQ icons */
+--f-accent-l: #e05a4c;  /* lighter red */
+--f-cta:      #8c1b13;  /* primary pill button fill */
+--f-border:   #1a1a1a;  /* default dividers */
+--f-border2:  #262626;  /* card borders */
+--f-surface:  #0a0a0a;  /* cards */
+--f-gray:     #a1a1aa;  /* body / sub copy */
+--f-muted:    #71717a;  /* secondary copy */
+--f-dim:      #52525b;  /* footer, fine print */
+--f-ease:     cubic-bezier(0.16, 1, 0.3, 1);
 ```
 
-### Type Scale
+| Context | Value |
+|---|---|
+| Page background | `#000` |
+| Alternate section | `#050505` (`.funnel-section-alt`) |
+| Cards | `--f-surface` with a 1px `--f-border2` border |
+| Headings | `#fff` |
+| Body copy | `--f-gray` |
+| Accent words and eyebrows | `--f-accent` |
+| Primary button | `--f-cta` fill, white text |
+| Glows | `rgba(201, 56, 42, …)` radial gradients |
 
-```
-Display XL:   clamp(80px, 10vw, 140px)  / Bebas Neue / ls: 0.02em / lh: 0.88
-Display L:    clamp(64px, 8vw, 112px)   / Bebas Neue / ls: 0.03em / lh: 0.90
-Display M:    clamp(48px, 6vw, 80px)    / Bebas Neue / ls: 0.04em / lh: 0.92
-Display S:    clamp(32px, 4vw, 48px)    / Bebas Neue / ls: 0.05em / lh: 0.95
-
-Heading:      20–26px  / DM Sans 500    / ls: 0
-Body L:       16px     / DM Sans 300    / lh: 1.75
-Body M:       15px     / DM Sans 300    / lh: 1.70
-Body S:       13–14px  / DM Sans 300    / lh: 1.65
-
-Label:        11–12px  / Space Mono 400 / ls: 0.15em / UPPERCASE
-Tag:          10px     / Space Mono 400 / ls: 0.20em / UPPERCASE
-Micro:        9px      / Space Mono 400 / ls: 0.25em / UPPERCASE
-```
-
-### Typography Rules
-
-1. **Never** use DM Sans for section titles — always Bebas Neue.
-2. **Mono** is UI chrome only: tags, counters, nav links, timestamps, metadata.
-3. **Letter-spacing** on Bebas Neue should never exceed `0.08em` — it becomes unreadable.
-4. **Line height on display type** must be tight (0.88–0.95). Airy headlines kill momentum.
-5. **Max line length** for body text: 65ch. Never let paragraphs span full width.
+**Rules**
+- Use **one accent colour: red.** Don't add blue, cyan or other brand accents. (The previous design used blue/cyan, and it's retired.)
+- The only extra colours are the pricing-tier tints on `/client-options`: slate `165,177,194`, red `224,74,56` and gold `206,173,110`. Keep them to those cards.
 
 ---
 
-## 04 · SPACING & LAYOUT
+## 03 · Typography
 
-### Grid System
+| Role | Font |
+|---|---|
+| Wordmark | Eurostile Extended Black |
+| Everything else on the funnel (headings, body, buttons, labels) | **Inter** (forced via `.funnel :where(…)`, which overrides the site-wide Plus Jakarta Sans) |
 
-```
-Max Container Width:  1200px
-Container Padding:    48px (desktop) / 24px (mobile)
-Column Grid:          12-column, 24px gutter
-Section Padding:      100px top/bottom (desktop) / 64px (mobile)
-```
+The stylesheet still contains rules for Plus Jakarta Sans, JetBrains Mono and Bebas Neue from earlier designs. They're **legacy**, so don't use them in new work. Google Fonts loads Inter, Montserrat, JetBrains Mono, Plus Jakarta Sans and Bebas Neue in `index.html`. Trim that list once the legacy rules are removed.
 
-### Spacing Scale (8px base)
+### Scale
 
 ```
---space-1:   4px
---space-2:   8px
---space-3:   12px
---space-4:   16px
---space-5:   24px
---space-6:   32px
---space-7:   48px
---space-8:   64px
---space-9:   80px
---space-10:  100px
---space-11:  120px
---space-12:  160px
+H1 (hero)       clamp(32px, 5.4vw, 68px)  / 800 / lh 1.06 / ls -0.03em
+Final CTA title clamp(28px, 4.6vw, 56px)  / 800 / lh 1.06 / ls -0.03em
+Section title   clamp(26px, 3.6vw, 44px)  / 800 / lh 1.08 / ls -0.025em / text-wrap: balance
+Stat number     clamp(44px, 7vw, 88px)    / 700 / ls -0.045em / tabular-nums
+Sub / lead      15–16px / lh 1.8 / --f-gray / max-width 440–560px
+FAQ question    15px / 600
+Body S          14px / lh 1.75 / --f-gray
+Eyebrow         10px / 700 / ls 0.22em / UPPERCASE / --f-accent
+Button          12px / 700 / ls 0.12em / UPPERCASE (10px for the small variant)
+Footer          11px / ls 0.03em / --f-dim
 ```
 
-### Layout Principles
-
-- **Asymmetric grids** preferred over equal columns. Typical split: `5fr 7fr` or `4fr 8fr`.
-- **Bleed elements** occasionally — visuals that touch or slightly exceed container edge.
-- **Section alternation** — backgrounds alternate `--black` / `--deep` to create rhythm without borders.
-- **Negative space is expensive** — use it deliberately to frame hero content.
-- CTA Bands are always full-bleed, 100% viewport width.
+**Rules:** headings are heavy and tightly tracked (negative letter-spacing). Highlight a key phrase in red with `.funnel-accent`. Keep body copy narrow and balanced.
 
 ---
 
-## 05 · COMPONENTS
-
-### Navigation Bar
+## 04 · Layout
 
 ```
-Height (default):   80px
-Height (scrolled):  60px
-Background (default): transparent
-Background (scrolled): rgba(6,6,8,0.92) + backdrop-filter: blur(20px)
-Border (scrolled):  1px solid --border
-Logo font:          Eurostile Extended Black (self-hosted: public/fonts/eurostile-extended-black.woff2), uppercase, followed by a red full stop (#c9382a): "MACROVIEW." Header shows the wordmark only, no logo mark.
-Nav links:          Space Mono, 11px, ls: 0.12em, UPPERCASE
-CTA button:         Space Mono, 11px — bg: --white, color: --black
-Transition:         background 0.4s ease, padding 0.4s ease
+Container (.funnel-wrap):  max-width 1092px, padding 0 24px
+Section (.funnel-section):  96px top/bottom (64px under 768px)
+Hero (.funnel-hero):        132px top / 64px bottom, centred
+Section intro:              centred, 48px below
 ```
 
-### Buttons
+Homepage order (`src/pages/Index.tsx`): Navbar, Hero, Work, Logo marquee, Stats, Testimonials, Founder, Engine (process), Services, FAQ, Final CTA, Footer. The pricing cards live on `/client-options`, not the public homepage.
 
-**Primary (Solid)**
-```
-bg: --white | color: --black
-font: Space Mono 11px | ls: 0.16em | UPPERCASE
-padding: 14px 32px
-border: 1px solid --white
-hover → bg: --blue | color: --white | border: --blue
-transition: 0.25s ease
-```
+Breakpoints in use: mostly **768px** and **640px**, plus 900, 1000 and 480px for specific components.
 
-**Outline**
-```
-bg: transparent | color: --white
-font: Space Mono 11px | ls: 0.16em | UPPERCASE
-padding: 14px 32px
-border: 1px solid --border
-hover → border: --white
-transition: 0.25s ease
-```
+---
 
-**Ghost (text)**
-```
-color: --dim
-font: Space Mono 10px | ls: 0.15em | UPPERCASE
-No border, no bg
-hover → color: --blue
-```
+## 05 · Components
+
+### Nav (`Navbar.tsx`)
+- Fixed, 15px vertical padding, transparent at the top.
+- Once scrolled: `rgba(0,0,0,0.85)` with `blur(16px)` and a bottom border in `--f-border`.
+- Left: the wordmark (links to `#hero`). Right: a ghost "Contact me on WhatsApp" button and the primary "Book a Call" button.
+
+### Buttons (`.funnel-btn`)
+- **Primary:** a pill (radius 100px) with `--f-cta` fill, white uppercase Inter 700 text at 12px and 0.12em letter-spacing, and 14px 36px padding. On hover it drops to 0.88 opacity, lifts 2px, and gains a `0 12px 40px rgba(201,56,42,.42)` glow. Focus shows a 2px white outline.
+- **Ghost (`.funnel-btn-ghost`):** transparent, with a 1px border at `rgba(201,56,42,.35)`. On hover it gets a 10% red fill.
+- **Small (`.funnel-btn-sm`):** 7px 16px padding, 10px text.
+- The main CTAs are **Book a Call** (Calendly) and **WhatsApp**. Use the same pill everywhere.
 
 ### Cards
+- **Testimonial (`.funnel-tcard`):** 280px wide in a horizontal scroll-snap rail. 4:5 media, `--f-surface`, 14px radius. The result value is red, at 17px/800.
+- **Offer (`.offer-card`, `/client-options`):** 14px radius and 30px padding, with a tier-tinted gradient and border. On hover (fine pointer only) it lifts 7px with a tier glow. The middle tier is featured with a red glow.
+- **Experience stats:** three centred columns of big white numbers. They render the real value on first paint (no count-up from 0). An "Estimated" tag uses a muted red border.
 
-**Surface Card** (service, feature)
-```
-bg: --surface
-border: 1px solid --border
-padding: 40px 32px
-::before overlay: linear-gradient(135deg, rgba(79,140,255,0.06) 0%, transparent 60%)
-  → opacity: 0 → 1 on hover
-hover: bg: #13151c | border: --border-glow
-transition: 0.3s ease
-```
+### FAQ
+- Native `<details>/<summary>` in two columns, one column under 768px. Rows have 1px `--f-border` dividers.
+- The "+" icon is red and rotates 45° when open. The answer is 14px, line-height 1.75, in `--f-gray`.
 
-**Metric Card** (result, stat)
-```
-bg: --surface
-border: 1px solid --border
-padding: 36px 28px
-Top highlight bar: ::after → gradient blue line, opacity 0 → 1 on hover
-hover: border: --blue | transform: translateY(-4px)
-transition: 0.3s ease
-```
+### Final CTA
+- Centred, with 96px padding and a red radial glow rising from the bottom. A big title (see the scale), a sub line, then the Book a Call, WhatsApp and Instagram pills.
 
-**Portfolio Item**
-```
-Aspect ratio: 4/3 (standard) or 2/1 (wide hero item)
-overflow: hidden
-overlay: linear-gradient(to top, rgba(6,6,8,0.95) 0%, transparent 50%)
-  → opacity 0 → 1 on hover
-image scale: 1 → 1.05 on hover (0.6s ease-out-expo)
-```
-
-### Tags / Labels
-
-```
-Tag (section eyebrow):
-  font: Space Mono 10px | ls: 0.2em | UPPERCASE
-  color: --blue
-  border: 1px solid --blue-glow
-  padding: 4px 12px
-  bg: transparent
-
-Live Badge:
-  color: --cyan | border: rgba(0,212,255,0.2) | bg: rgba(0,212,255,0.04)
-  + animated dot pulse (--cyan, 1.4s ease-in-out infinite)
-
-Section Label (pre-heading):
-  font: Space Mono 10px | ls: 0.25em | UPPERCASE
-  color: --dim
-  No border
-```
-
-### FAQ Accordion
-
-```
-Item border-bottom: 1px solid --border
-Question button: full width, DM Sans 15px, --white, text-align: left
-Icon: 24px square, border: 1px solid --border, centered "+"
-  → open state: border: --blue | color: --blue | rotate(45deg) → "×"
-Answer: max-height 0 → 200px, transition: 0.4s ease-out-expo
-Answer font: 14px, --dim, lh: 1.7
-```
-
-### CTA Band
-
-```
-min-height: 280px
-bg: linear-gradient(135deg, #0d1020 0%, --black 100%)
-border-top/bottom: 1px solid --border
-Center radial glow: rgba(79,140,255,0.08), 600px radius
-Heading: Bebas Neue, clamp(36px, 5vw, 64px), --white
-```
+### Footer
+- Black, with a top border. Left: the wordmark. Right: pill links for Privacy, Terms, Refunds and Book a Call, then WhatsApp, Instagram and LinkedIn icons.
+- Base row: the copyright, then `macroviewmarketing@gmail.com · WhatsApp`, then "Talisay City, Negros Occidental".
+- **Privacy:** show no street address and no phone number. WhatsApp is reached only through `wa.me` links.
 
 ---
 
-## 06 · ATMOSPHERIC EFFECTS
+## 06 · Atmosphere and motion
 
-### Film Grain Overlay (persistent)
-```css
-position: fixed; inset: -50%; width: 200%; height: 200%;
-SVG feTurbulence noise texture
-opacity: 0.028
-animation: grainShift 0.12s steps(1) infinite
-/* Shifts position in 4 directions to simulate analog film grain */
-```
-
-### Blue Glow / Orb
-```css
-background: radial-gradient(circle,
-  rgba(79,140,255,0.25) 0%,
-  rgba(0,212,255,0.08) 40%,
-  transparent 70%);
-border-radius: 50%;
-animation: orbFloat 6s ease-in-out infinite;
-/* Subtle float: translate(-8px,-12px) scale(1.04) at 50% */
-```
-
-### Grid Background (hero panels)
-```css
-background:
-  linear-gradient(rgba(79,140,255,0.04) 1px, transparent 1px),
-  linear-gradient(90deg, rgba(79,140,255,0.04) 1px, transparent 1px);
-background-size: 40px 40px;
-```
-
-### Scanline / Loading Bar
-```css
-/* Progress bar: 200px wide, 1px tall */
-::after → gradient: transparent → --blue → --cyan
-animation: loadBar 1.4s ease-out-expo 0.4s forwards
-```
+- The only atmosphere is soft red radial glows behind the hero and the final CTA. No grain, grids, orbs or blue light.
+- Easing: `--f-ease` (`cubic-bezier(0.16, 1, 0.3, 1)`). Hovers last about 0.25s.
+- Hover lifts: 2px on buttons, 7px on offer cards.
 
 ---
 
-## 07 · SCROLL NAV DOTS
+## 07 · Accessibility
 
-```
-Position: fixed right: 32px, top: 50%, translateY(-50%)
-dot (inactive): 6px × 6px, border-radius: 50%, bg: --muted
-dot (active): 6px wide × 24px tall, border-radius: 3px, bg: --blue
-transition: height 0.3s, background 0.3s
-```
-
----
-
-## 08 · CUSTOM CURSOR
-
-```
-Dot: 8px, border-radius: 50%, bg: --white, mix-blend-mode: difference
-Ring: 36px, border: 1px solid rgba(255,255,255,0.35), border-radius: 50%
-  → hover over link/button: 56px, border-color: --blue
-Ring follows with 0.08s linear lag (not synced to dot)
-```
-
----
-
-## 09 · ICONOGRAPHY & DECORATION
-
-- **No icon libraries.** Use emoji sparingly for category icons (service cards, who cards).
-- **Cross/registration marks** (`+`) used as decorative positioning marks at 0.10–0.15 opacity.
-- **Horizontal rule lines** (1px, --border) used to divide metadata from content.
-- **Eyebrow lines** — 40px wide, 1px tall, --blue, used before hero headline.
-- **Writing-mode labels** — vertical text (`writing-mode: vertical-rl`) for panel dates/codes.
-
----
-
-## 10 · RESPONSIVE BREAKPOINTS
-
-```
-Desktop:  ≥1024px — full layout, custom cursor active
-Tablet:   768–1023px — reduce column counts, maintain typography
-Mobile:   <768px — single column, cursor disabled, snap dots hidden
-```
-
-**Mobile-specific overrides:**
-- Hero visual panel hidden (`display: none`)
-- All grids collapse to 1 column (except 2-col who/portfolio)
-- Container padding: 24px
-- Nav links hidden (hamburger or CTA-only)
-- Section padding: 64px
-
----
-
-## 11 · ACCESSIBILITY
-
-- Color contrast minimum: 4.5:1 for body text (--text on --surface: ✓)
-- All interactive elements have visible focus states (outline: 2px solid --blue)
-- FAQ accordion uses native `<button>` elements
-- `prefers-reduced-motion` media query: disable all keyframe animations, keep transitions ≤0.2s
-- Alt text required on all portfolio/case study images when populated
+- Every interactive element has a visible focus state: a white outline on buttons and a tier border on offer cards.
+- The FAQ uses native `<details>`.
+- `prefers-reduced-motion`: turn off card lifts, rail smooth-scrolling, format animations and the stat count-up.
+- The wordmark dot is `aria-hidden`. Decorative icons use `aria-hidden`, and icon-only links have an `aria-label`.
+- Body copy is `--f-gray` (#a1a1aa) on black. Don't put `--f-dim` text on black for anything longer than fine print.
