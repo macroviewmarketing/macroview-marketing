@@ -1,7 +1,5 @@
 import { Camera, PartyPopper, Megaphone } from "lucide-react";
 import { SectionIntro } from "./SectionIntro";
-import { CinemaMonitor } from "./CinemaMonitor";
-import { FoundingShoots } from "./FoundingShoots";
 import { WHATSAPP_URL } from "@/data/config";
 import { IconWhatsApp } from "@/components/shared/SocialIcons";
 
@@ -29,10 +27,9 @@ const LOCAL_SERVICES = [
 export const LocalSection = () => (
   <section id="local" className="funnel-section border-t border-[var(--f-border)]">
     <div className="funnel-wrap">
-      <SectionIntro eyebrow="On location" title="Your business is premium. Your content should look it.">
+      <SectionIntro eyebrow="What we shoot" title="Your business is premium. Your content should look it.">
         We show up, direct the shoot and handle every edit, so your content finally matches the quality of what you sell.
       </SectionIntro>
-      <div className="cine-monitor-wrap"><CinemaMonitor /></div>
       <div className="offer-grid">
         {LOCAL_SERVICES.map(({ icon: Icon, title, body, items }) => (
           <article className="offer-card" key={title}>
@@ -45,13 +42,12 @@ export const LocalSection = () => (
           </article>
         ))}
       </div>
-      <p className="funnel-sub" style={{ marginTop: 28 }}>
+      <p className="funnel-sub funnel-sub-center" style={{ marginTop: 28 }}>
         Quoted per project or per month. Tell us the date, the place and what you need.
       </p>
       <div className="funnel-cta-row" style={{ marginTop: 20 }}>
         <a className="funnel-btn funnel-btn-ghost whatsapp-contact" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><IconWhatsApp />Get a quote on WhatsApp</a>
       </div>
-      <FoundingShoots />
     </div>
   </section>
 );
