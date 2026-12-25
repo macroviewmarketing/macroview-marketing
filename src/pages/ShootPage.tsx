@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 import { SectionIntro } from "@/components/funnel/SectionIntro";
 import { GradeCompare } from "@/components/funnel/GradeCompare";
 import { FilmCredits } from "@/components/funnel/FilmCredits";
-import { BaguioFeature } from "@/components/funnel/BaguioFeature";
+import { ShootReel } from "@/components/funnel/ShootReel";
 import { OnSetAbroad } from "@/components/funnel/OnSetAbroad";
 import { LocalSection } from "@/components/funnel/LocalSection";
 import { FoundingShoots } from "@/components/funnel/FoundingShoots";
@@ -73,7 +73,7 @@ const ShootPage = () => {
         <section id="difference" className="funnel-section border-t border-[var(--f-border)]">
           <div className="funnel-wrap">
             <SectionIntro eyebrow="Why it's different" title="A camera is easy to hire. Direction isn't." />
-            <BaguioFeature />
+            <ShootReel />
             <FilmCredits />
             <div className="offer-grid">
               {DIFFERENCE.map(({ icon: Icon, title, body }) => (
