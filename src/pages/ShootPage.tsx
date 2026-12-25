@@ -3,7 +3,7 @@ import { PenLine, Clapperboard, Layers } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SectionIntro } from "@/components/funnel/SectionIntro";
-import { CinemaMonitor } from "@/components/funnel/CinemaMonitor";
+import { GradeCompare } from "@/components/funnel/GradeCompare";
 import { FilmCredits } from "@/components/funnel/FilmCredits";
 import { BaguioFeature } from "@/components/funnel/BaguioFeature";
 import { OnSetAbroad } from "@/components/funnel/OnSetAbroad";
@@ -66,7 +66,7 @@ const ShootPage = () => {
             <div className="funnel-cta-row">
               <a className="funnel-btn funnel-btn-primary" href="#inquire" onClick={(e) => { e.preventDefault(); scrollToSection("inquire"); }}>Check your date</a>
             </div>
-            <div className="cine-monitor-wrap cine-monitor-hero"><CinemaMonitor /></div>
+            <GradeCompare />
           </div>
         </section>
 
