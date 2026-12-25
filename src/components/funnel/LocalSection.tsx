@@ -1,6 +1,7 @@
 import { Camera, PartyPopper, Megaphone } from "lucide-react";
 import { SectionIntro } from "./SectionIntro";
 import { CinemaMonitor } from "./CinemaMonitor";
+import { FoundingShoots } from "./FoundingShoots";
 import { WHATSAPP_URL } from "@/data/config";
 import { IconWhatsApp } from "@/components/shared/SocialIcons";
 
@@ -48,8 +49,9 @@ export const LocalSection = () => (
         Quoted per project or per month. Tell us the date, the place and what you need.
       </p>
       <div className="funnel-cta-row" style={{ marginTop: 20 }}>
-        <a className="funnel-btn whatsapp-contact" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><IconWhatsApp />Get a quote on WhatsApp</a>
+        <a className="funnel-btn funnel-btn-ghost whatsapp-contact" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><IconWhatsApp />Get a quote on WhatsApp</a>
       </div>
+      <FoundingShoots />
     </div>
   </section>
 );

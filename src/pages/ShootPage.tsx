@@ -4,6 +4,8 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SectionIntro } from "@/components/funnel/SectionIntro";
 import { CinemaMonitor } from "@/components/funnel/CinemaMonitor";
+import { FilmCredits } from "@/components/funnel/FilmCredits";
+import { FoundingShoots } from "@/components/funnel/FoundingShoots";
 import { IconWhatsApp } from "@/components/shared/SocialIcons";
 import { WHATSAPP_URL } from "@/data/config";
 import { useScrollDots, scrollToSection } from "@/hooks/useScrollDots";
@@ -68,6 +70,7 @@ const ShootPage = () => {
           <div className="funnel-wrap">
             <SectionIntro eyebrow="Why it's different" title="A camera is easy to hire. Direction isn't." />
             <div className="cine-monitor-wrap"><CinemaMonitor /></div>
+            <FilmCredits />
             <div className="offer-grid">
               {DIFFERENCE.map(({ icon: Icon, title, body }) => (
                 <article className="offer-card" key={title}>
@@ -94,6 +97,10 @@ const ShootPage = () => {
               ))}
             </div>
           </div>
+        </section>
+
+        <section id="founding" className="funnel-section border-t border-[var(--f-border)]">
+          <div className="funnel-wrap"><FoundingShoots /></div>
         </section>
 
         <section id="inquire" className="funnel-final border-t border-[var(--f-border)]">
