@@ -6,6 +6,7 @@ import { SectionIntro } from "@/components/funnel/SectionIntro";
 import { CinemaMonitor } from "@/components/funnel/CinemaMonitor";
 import { FilmCredits } from "@/components/funnel/FilmCredits";
 import { BaguioFeature } from "@/components/funnel/BaguioFeature";
+import { OnSetAbroad } from "@/components/funnel/OnSetAbroad";
 import { FoundingShoots } from "@/components/funnel/FoundingShoots";
 import { IconWhatsApp } from "@/components/shared/SocialIcons";
 import { WHATSAPP_URL } from "@/data/config";
@@ -84,6 +85,8 @@ const ShootPage = () => {
             </div>
           </div>
         </section>
+
+        <OnSetAbroad />
 
         <section id="types" className="funnel-section border-t border-[var(--f-border)]">
           <div className="funnel-wrap">
