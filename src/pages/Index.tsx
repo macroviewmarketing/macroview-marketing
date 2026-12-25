@@ -12,14 +12,25 @@ import { FaqSection } from "@/components/funnel/FaqSection";
 import { ServicesSection } from "@/components/funnel/ServicesSection";
 import type { ReactNode } from "react";
 import { FinalCta } from "@/components/funnel/FinalCta";
-import { useScrollDots } from "@/hooks/useScrollDots";
+import { useEffect } from "react";
+import { useScrollDots, scrollToSection } from "@/hooks/useScrollDots";
+import { ServiceChooser } from "@/components/funnel/ServiceChooser";
 
 const Index = ({ pricingContent }: { pricingContent?: ReactNode }) => {
   const { scrolled } = useScrollDots();
 
+  // Arriving from another page's "Book a call" (/#book): scroll to the calendar once it has rendered.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const timer = window.setTimeout(() => scrollToSection(id), 350);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <>
       <Navbar scrolled={scrolled} />
+      <ServiceChooser />
 
       <main id="snap-root" className="funnel">
         <FunnelHero showPricing={Boolean(pricingContent)} />
