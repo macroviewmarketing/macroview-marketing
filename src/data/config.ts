@@ -13,6 +13,8 @@ export const BOOKING_URL: string | null = "https://calendly.com/macroviewmarketi
 
 /** Where every "Book a Call" button on the site points. */
 export const BOOK_CALL_URL = BOOKING_URL ?? GMAIL_COMPOSE_URL;
+/** Every "Book a call" goes to the calendar on our own homepage. */
+export const BOOK_CALL_HREF = "/#book";
 
 /**
  * WhatsApp number, used only to build WHATSAPP_URL.

@@ -15,8 +15,8 @@ const LOCAL_SERVICES = [
   {
     icon: PartyPopper,
     title: "Event coverage",
-    image: "/portfolio/shoot/crowd-street.jpg",
-    caption: "Crowd coverage, Baguio",
+    image: "/portfolio/shoot/dubai-mastermind.jpg",
+    caption: "Mastermind event in Dubai",
     body: "Launches, openings, corporate events and celebrations, filmed and photographed, with a fast highlight reel you can post while people are still talking about it.",
     items: ["Photo and video coverage", "Same-week highlight reel", "Full gallery and edited clips"],
   },

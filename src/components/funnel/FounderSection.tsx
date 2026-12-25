@@ -1,3 +1,4 @@
+import { scrollToSection } from "@/hooks/useScrollDots";
 import { ArrowUpRight } from "lucide-react";
 
 export const FounderSection = () => (
@@ -15,7 +16,7 @@ export const FounderSection = () => (
         <p>That’s why our clients don’t just post more. They sign more. Macroview is now a small team of editors, designers and creators. I’ve filmed on location from the Philippines to Dubai, and I still direct every brand we take on.</p>
         <p>We keep the roster small on purpose. You get senior creative direction, not a ticket in a queue.</p>
         <p>If your offer is real and your content isn’t pulling its weight, that’s exactly the gap we close.</p>
-        <a className="funnel-btn founder-cta" href="https://calendly.com/macroviewmarketing/30min" target="_blank" rel="noopener noreferrer">See if we’re a fit <ArrowUpRight size={18} aria-hidden="true" /></a>
+        <a className="funnel-btn founder-cta" href="/#book" onClick={(e) => { if (document.getElementById("book-calendar")) { e.preventDefault(); scrollToSection("book"); } }}>See if we’re a fit <ArrowUpRight size={18} aria-hidden="true" /></a>
       </div>
     </div>
   </section>

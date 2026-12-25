@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Instagram } from "lucide-react";
 import {
   BOOKING_EMAIL,
-  BOOK_CALL_URL,
+  BOOK_CALL_HREF,
   BRAND_NAME,
   BUSINESS_LOCATION,
   INSTAGRAM_URL,
@@ -34,7 +34,7 @@ export const Footer = () => {
             <Link to="/terms-and-conditions">Terms</Link>
             <Link to="/refund-policy">Refunds</Link>
             <Link to="/shoot">Book a Shoot</Link>
-            <a href={BOOK_CALL_URL} target="_blank" rel="noopener noreferrer">Book a Call</a>
+            <a href={BOOK_CALL_HREF}>Book a Call</a>
           </nav>
 
           <div className="funnel-footer-socials">

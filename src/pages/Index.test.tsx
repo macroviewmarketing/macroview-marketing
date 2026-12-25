@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Index from "./Index";
-import { BOOK_CALL_URL, INSTAGRAM_URL, WHATSAPP_URL } from "@/data/config";
+import { BOOK_CALL_HREF, INSTAGRAM_URL, WHATSAPP_URL } from "@/data/config";
 import { faqs } from "@/data/faqs";
 
 const renderIndex = () =>
@@ -32,7 +32,7 @@ describe("<Index> funnel page", () => {
     renderIndex();
     const ctas = screen.getAllByRole("link", { name: /book a call/i });
     expect(ctas.length).toBeGreaterThanOrEqual(6);
-    ctas.forEach((cta) => expect(cta).toHaveAttribute("href", BOOK_CALL_URL));
+    ctas.forEach((cta) => expect(cta).toHaveAttribute("href", BOOK_CALL_HREF));
   });
 
   it("embeds the client testimonials without video placeholders", () => {

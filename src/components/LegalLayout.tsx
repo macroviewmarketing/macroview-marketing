@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { GrainOverlay } from "@/components/GrainOverlay";
 import { Footer } from "@/components/Footer";
 import { Wordmark } from "@/components/Wordmark";
-import { BOOK_CALL_URL } from "@/data/config";
+import { BOOK_CALL_HREF } from "@/data/config";
 
 interface LegalLayoutProps {
   title: string;
@@ -22,9 +22,7 @@ export const LegalLayout = ({ title, updated, children }: LegalLayoutProps) => (
         <Link to="/" className="nav-link">Back to site</Link>
       </div>
       <a
-        href={BOOK_CALL_URL}
-        target="_blank"
-        rel="noopener noreferrer"
+        href={BOOK_CALL_HREF}
         className="btn btn-primary"
         style={{ padding: "10px 20px", fontSize: "10px" }}
       >

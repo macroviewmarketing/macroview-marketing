@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { Navbar } from "./Navbar";
-import { BOOK_CALL_URL, WHATSAPP_URL } from "@/data/config";
+import { BOOK_CALL_HREF, WHATSAPP_URL } from "@/data/config";
 
 const renderNavbar = (scrolled: boolean) =>
   render(
@@ -26,8 +26,8 @@ describe("<Navbar>", () => {
     expect(screen.getByRole("link", { name: "Businesses & Events" })).toHaveAttribute("href", "/shoot");
     expect(screen.getByRole("link", { name: "Contact me on WhatsApp" })).toHaveAttribute("href", WHATSAPP_URL);
     const cta = screen.getByRole("link", { name: /book a call/i });
-    expect(cta).toHaveAttribute("href", BOOK_CALL_URL);
-    expect(cta).toHaveAttribute("target", "_blank");
+    expect(cta).toHaveAttribute("href", BOOK_CALL_HREF);
+    expect(cta).not.toHaveAttribute("target");
   });
 
   it("swaps Book a call for Book a shoot on the shoots page", () => {

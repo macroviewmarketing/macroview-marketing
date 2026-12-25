@@ -4,7 +4,7 @@ import { MemoryRouter } from "react-router-dom";
 import { Footer } from "./Footer";
 import {
   BOOKING_EMAIL,
-  BOOK_CALL_URL,
+  BOOK_CALL_HREF,
   BUSINESS_LOCATION,
   INSTAGRAM_URL,
   LINKEDIN_URL,
@@ -28,7 +28,7 @@ describe("<Footer>", () => {
   it("offers WhatsApp and Book a Call links instead of a phone number", () => {
     render(<Footer />);
     expect(screen.getByRole("link", { name: "WhatsApp" })).toHaveAttribute("href", WHATSAPP_URL);
-    expect(screen.getByRole("link", { name: "Book a Call" })).toHaveAttribute("href", BOOK_CALL_URL);
+    expect(screen.getByRole("link", { name: "Book a Call" })).toHaveAttribute("href", BOOK_CALL_HREF);
   });
 
   it("links WhatsApp, Instagram and LinkedIn in new tabs", () => {
