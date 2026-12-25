@@ -23,7 +23,7 @@ describe("<Navbar>", () => {
     renderNavbar(false);
     expect(screen.getAllByRole("link")).toHaveLength(5);
     expect(screen.getByRole("link", { name: "Personal brand" })).toHaveAttribute("href", "/");
-    expect(screen.getByRole("link", { name: "Shoots & business" })).toHaveAttribute("href", "/shoot");
+    expect(screen.getByRole("link", { name: "Businesses & Events" })).toHaveAttribute("href", "/shoot");
     expect(screen.getByRole("link", { name: "Contact me on WhatsApp" })).toHaveAttribute("href", WHATSAPP_URL);
     const cta = screen.getByRole("link", { name: /book a call/i });
     expect(cta).toHaveAttribute("href", BOOK_CALL_URL);

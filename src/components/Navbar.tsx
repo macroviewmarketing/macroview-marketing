@@ -9,10 +9,10 @@ interface NavbarProps {
   scrolled: boolean;
 }
 
-/** Two doors: personal brand (coaches, founders) and shoots & business. */
+/** Two doors: personal brand (coaches, founders) and businesses & events. */
 const DOORS = [
   { to: "/", label: "Personal brand" },
-  { to: "/shoot", label: "Shoots & business" },
+  { to: "/shoot", label: "Businesses & Events" },
 ];
 
 export const Navbar = ({ scrolled }: NavbarProps) => {

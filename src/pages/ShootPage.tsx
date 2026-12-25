@@ -57,10 +57,10 @@ const ShootPage = () => {
       <main id="snap-root" className="funnel">
         <section id="hero" className="funnel-hero offer-hero">
           <div className="funnel-wrap">
-            <p className="funnel-eyebrow">On-location shoots</p>
+            <p className="funnel-eyebrow">Businesses &amp; Events</p>
             <h1 className="funnel-h1">
-              <span className="funnel-h1-line">Most shoots get pretty footage. </span>
-              <span className="funnel-h1-line">Ours get posts that <span className="funnel-accent">sell.</span></span>
+              <span className="funnel-h1-line">Pretty footage doesn’t bring customers in. </span>
+              <span className="funnel-h1-line"><span className="funnel-accent">Ours does.</span></span>
             </h1>
             <p className="offer-hero-sub">Before we arrive, we've already written the hooks, planned every shot around what your buyer needs to see, and mapped which clip becomes which post. You leave with a month of content, not a hard drive of B-roll.</p>
             <div className="funnel-cta-row">

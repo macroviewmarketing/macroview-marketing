@@ -2760,3 +2760,18 @@ body .nav-door { position: relative; display: inline-flex; align-items: center; 
 body .nav-door:hover { color: #fff; }
 body .nav-door.is-active { background: #fff; color: #000; }
 @media (max-width: 980px) { .nav-doors { order: 3; width: 100%; justify-content: center; } .funnel-nav-inner { flex-wrap: wrap; } body .nav-door { flex: 1; justify-content: center; } }
+
+/* One button size everywhere outside the nav: same height, same type; color carries the hierarchy */
+body .funnel-btn:not(.funnel-btn-sm) { min-height: 56px; padding: 0 36px; font-size: 13px; letter-spacing: 0.08em; line-height: 1; }
+.offer-card .funnel-btn { margin-top: auto; width: 100%; }
+
+/* Service cards: photo on top, a tag that is clearly not a section label */
+.offer-card-media { margin: -30px -30px 6px; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--f-border2); }
+.offer-card-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 55%; transition: transform 0.8s var(--ease-out); }
+.offer-card:hover .offer-card-media img { transform: scale(1.04); }
+.card-tag { align-self: flex-start; display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: 100px; background: rgba(201, 56, 42, 0.12); border: 1px solid rgba(201, 56, 42, 0.35); color: var(--f-accent-l); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
+.offer-card h3 { margin-top: -4px; }
+
+/* Red highlight stays on one line; Eurostile runs wide, so it sits a touch smaller */
+body .funnel-accent { white-space: nowrap; font-size: 0.86em; }
+@media (prefers-reduced-motion: reduce) { .offer-card:hover .offer-card-media img { transform: none; } }
