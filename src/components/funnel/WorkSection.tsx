@@ -139,7 +139,7 @@ export const WorkSection = () => {
       <WorkRail key={group.name} name={group.name} items={group.items} onComplete={advanceFormat} />
       <p className="selected-work-hint">Automatically explores each format, then stops. Use the pause button to pause. Select a video to watch with sound.</p>
       <div className="complete-portfolio-cta">
-        <a className="funnel-btn" href="https://f.io/cwqeAn15" target="_blank" rel="noopener noreferrer">Explore the complete portfolio <ArrowUpRight size={22} aria-hidden="true" /></a>
+        <a className="funnel-btn funnel-btn-ghost" href="https://f.io/cwqeAn15" target="_blank" rel="noopener noreferrer">Explore the complete portfolio <ArrowUpRight size={22} aria-hidden="true" /></a>
       </div>
 
     </div>

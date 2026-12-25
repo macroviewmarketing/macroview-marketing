@@ -32,7 +32,7 @@ export const ServicesSection = () => (
             <li><MapPin size={14} aria-hidden="true" style={{ display: "inline", marginRight: 6 }} />Event coverage with fast highlight reels</li>
             <li><MapPin size={14} aria-hidden="true" style={{ display: "inline", marginRight: 6 }} />Monthly content and marketing retainers</li>
           </ul>
-          <a className="funnel-btn" href="#local" onClick={(e) => { e.preventDefault(); scrollToSection("local"); }}>See on-location services</a>
+          <a className="funnel-btn funnel-btn-ghost" href="#local" onClick={(e) => { e.preventDefault(); scrollToSection("local"); }}>See on-location services</a>
         </article>
       </div>
     </div>
