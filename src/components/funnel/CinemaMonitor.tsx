@@ -8,10 +8,16 @@ export interface MonitorScene {
   timecode: string;
   palette: { skyTop: string; skyBottom: string; horizon: string; highlight: string; midtone: string; shadow: string; accent: string };
   mood: 'dusk-cinema' | 'campus-live' | 'doc-monsoon' | 'golden-wedding';
+  /** Real footage: plays instead of the drawn frame. */
+  video?: string;
+  poster?: string;
 }
 
 /** Macroview shoot types, drawn as stylised frames. Lenses are focal lengths only: no brand names. */
 export const MONITOR_SCENES: MonitorScene[] = [
+  { id: 'baguio', title: 'Baguio 2026', subtitle: 'Real footage · Shot, edited & graded by Marc', lens: '16mm f/1.4', exposure: 'Kodak Vision3 50D · 2383', timecode: '00:01:40:00', mood: 'dusk-cinema',
+    video: '/portfolio/baguio/baguio-loop.mp4', poster: '/portfolio/baguio/baguio-poster.jpg',
+    palette: { skyTop: '#161b26', skyBottom: '#3c2b21', horizon: '#c97a36', highlight: '#f2b705', midtone: '#5b3e2b', shadow: '#0c0d11', accent: '#e08e45' } },
   { id: 'brand', title: 'Brand & Business Shoot', subtitle: 'Product, team and space · One shoot day', lens: '35mm f/1.7', exposure: '24fps · 1/50s · ISO 800', timecode: '00:14:22:09', mood: 'dusk-cinema',
     palette: { skyTop: '#161b26', skyBottom: '#3c2b21', horizon: '#c97a36', highlight: '#f2b705', midtone: '#5b3e2b', shadow: '#0c0d11', accent: '#e08e45' } },
   { id: 'founder', title: 'Founder Content Day', subtitle: 'Talking heads, B-roll and portraits', lens: '16mm f/1.4 · VND', exposure: '24fps · 1/50s · EI 800', timecode: '00:08:47:18', mood: 'doc-monsoon',
@@ -372,7 +378,7 @@ export function CinemaMonitor() {
         <div className="flex items-center gap-2 text-xs text-zinc-400">
           <span className="font-mono text-zinc-200">A-CAM</span>
           <span aria-hidden="true">·</span>
-          <span>{gradeMode === 'graded' ? 'DaVinci CST Rec.709' : 'S-Log3 Flat Capture'}</span>
+          <span>{gradeMode === 'graded' ? 'DaVinci CST Rec.709' : activeScene.video ? 'Flat preview (simulated)' : 'S-Log3 Flat Capture'}</span>
         </div>
 
         <div className="flex items-center gap-2">
@@ -418,6 +424,23 @@ export function CinemaMonitor() {
           } mode`}
           className="block aspect-[16/9.5] w-full object-cover"
         />
+        {activeScene.video && (
+          <>
+            <video
+              key={activeScene.video}
+              className={`cine-video ${gradeMode === 'slog3' ? 'is-flat' : ''}`}
+              src={activeScene.video}
+              poster={activeScene.poster}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-hidden="true"
+            />
+            {aspectGuide !== '16:9' && <div className={`cine-guide cine-guide-${aspectGuide === '2.39:1' ? 'scope' : 'vertical'}`} aria-hidden="true" />}
+          </>
+        )}
 
         {/* Measured Bottom Scrim + Frame Readout */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent px-4 pb-3 pt-10">
