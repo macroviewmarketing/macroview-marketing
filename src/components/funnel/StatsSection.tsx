@@ -1,14 +1,12 @@
-import { ExperienceStats } from "./ExperienceStats";
 import { STATS } from "@/data/funnel";
 import { CtaRow } from "./BookCallButton";
 
 export const StatsSection = () => (
   <section id="results" className="funnel-stats-section">
     <div className="funnel-wrap">
-      <ExperienceStats />
       <div className="result-row">
         {STATS.map((s) => (
-          <div key={s.value} className="result-item">
+          <article key={s.value} className="result-item">
             <p className="experience-number result-number">{s.value}</p>
             <p className="result-label">{s.label}</p>
             <a className="result-client" href={`https://www.instagram.com/${s.profile.handle}/`} target="_blank" rel="noopener noreferrer" aria-label={`${s.profile.name} on Instagram, ${s.profile.followers} followers`}>
@@ -18,7 +16,7 @@ export const StatsSection = () => (
                 <span className="result-client-meta">@{s.profile.handle} · {s.profile.followers} followers</span>
               </span>
             </a>
-          </div>
+          </article>
         ))}
       </div>
       <p className="funnel-results-source">Results shared by our clients in their video testimonials.</p>
