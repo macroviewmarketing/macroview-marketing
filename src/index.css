@@ -2775,3 +2775,31 @@ body .funnel-btn:not(.funnel-btn-sm) { min-height: 56px; padding: 0 36px; font-s
 /* Red highlight stays on one line; Eurostile runs wide, so it sits a touch smaller */
 body .funnel-accent { white-space: nowrap; font-size: 0.86em; }
 @media (prefers-reduced-motion: reduce) { .offer-card:hover .offer-card-media img { transform: none; } }
+
+/* Before/after grade slider */
+.grade-compare { max-width: 980px; margin: 56px auto 0; }
+.grade-stage { position: relative; aspect-ratio: 1276 / 718; border-radius: 16px; overflow: hidden; border: 1px solid var(--f-border2); background: #000; cursor: ew-resize; touch-action: pan-y; user-select: none; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); }
+.grade-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.grade-flat { transition: clip-path 0.6s var(--ease-out); will-change: clip-path; }
+.grade-stage:active .grade-flat { transition: none; }
+.grade-handle { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 12px rgba(0, 0, 0, 0.5); pointer-events: none; transition: left 0.6s var(--ease-out); }
+.grade-stage:active .grade-handle { transition: none; }
+.grade-knob { position: absolute; top: 50%; left: 50%; width: 48px; height: 48px; transform: translate(-50%, -50%); display: grid; place-items: center; border-radius: 50%; background: #fff; color: #000; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); transition: transform var(--t-med) var(--ease-out); }
+.grade-stage:hover .grade-knob { transform: translate(-50%, -50%) scale(1.08); }
+.grade-stage:active .grade-knob { transform: translate(-50%, -50%) scale(0.94); }
+.grade-label { position: absolute; top: 16px; padding: 6px 12px; border-radius: 100px; background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(8px); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; pointer-events: none; }
+.grade-label-left { left: 16px; }
+.grade-label-right { right: 16px; background: rgba(201, 56, 42, 0.85); }
+.grade-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+.grade-range:focus-visible + * , .grade-stage:has(.grade-range:focus-visible) { outline: 2px solid #fff; outline-offset: 3px; }
+.grade-foot { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+.grade-thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.grade-thumb { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; border: 1px solid var(--f-border2); padding: 0; background: #000; cursor: pointer; opacity: 0.55; transition: opacity var(--t-med) ease, border-color var(--t-med) ease, transform var(--t-fast) ease; }
+.grade-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.grade-thumb span { position: absolute; left: 8px; bottom: 6px; font-size: 11px; font-weight: 600; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,0.8); }
+.grade-thumb:hover { opacity: 0.85; }
+.grade-thumb:active { transform: scale(0.97); }
+.grade-thumb.is-active { opacity: 1; border-color: var(--f-accent); }
+.grade-note { font-size: 13px; color: var(--f-muted); text-align: center; }
+@media (max-width: 640px) { .grade-thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grade-knob { width: 40px; height: 40px; } }
+@media (prefers-reduced-motion: reduce) { .grade-flat, .grade-handle { transition: none; } }
