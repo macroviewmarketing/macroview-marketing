@@ -5,9 +5,9 @@
 
 export const HERO = {
   /** Two lines on desktop; the accent word is drawn in red at the end of line two. */
-  headlineLine1: "Content that makes your",
-  headlineLine2: "expertise",
-  headlineAccent: "easier to see.",
+  headlineLine1: "Most content gets views.",
+  headlineLine2: "Ours gets",
+  headlineAccent: "clients.",
   /** PLACEHOLDER: path or URL to the hero video (e.g. "/video-asset/intro.mp4"). */
   videoPath: null as string | null,
   videoPoster: null as string | null,
@@ -55,10 +55,10 @@ export interface EngineStep {
 }
 
 export const ENGINE_STEPS: EngineStep[] = [
-  { title: "Plan", body: "We review your offer, audience and content, then develop topics, hooks, scripts and a calendar around your priorities. You approve the facts and scripts before filming.", tags: ["Research", "Scripts", "Calendar"] },
-  { title: "Record", body: "You batch-record your expertise with our filming guidance, then upload usable footage. We agree requirements and approvals before production begins.", tags: ["Your expertise", "Recording guidance", "Footage handoff"] },
-  { title: "Produce", body: "We edit reels, design carousels, and prepare captions and agreed trial variations. You review the batch and publish on your channels.", tags: ["Reels", "Carousels", "Captions"] },
-  { title: "Review", body: "You share content insights and inquiry feedback. We review available watch-time, shares, profile activity and relevant inquiries to refine the next batch. Trials provide directional feedback, not controlled experiments.", tags: ["Insights", "Trial Reels", "Next batch"] },
+  { title: "Plan", body: "We study your offer, your buyer and your market, then write the hooks, scripts and calendar. Nothing gets filmed until you sign off.", tags: ["Research", "Scripts", "Calendar"] },
+  { title: "Record", body: "You film everything in one batched session with our direction, or we shoot it for you on location.", tags: ["Batch filming", "Direction", "On-location shoots"] },
+  { title: "Produce", body: "We edit the reels, design the carousels and write the captions. You get a full batch, ready to post.", tags: ["Reels", "Carousels", "Captions"] },
+  { title: "Review", body: "We read the numbers and the DMs, keep what converts, cut what doesn't, and make the next batch sharper.", tags: ["Watch time", "Inquiries", "Next batch"] },
 ];
 
 export interface VideoTestimonial {

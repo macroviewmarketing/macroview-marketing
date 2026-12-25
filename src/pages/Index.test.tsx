@@ -18,14 +18,14 @@ describe("<Index> funnel page", () => {
     const ids = Array.from(container.querySelectorAll<HTMLElement>("section"))
       .map((s) => s.id)
       .filter(Boolean);
-    expect(ids).toEqual(["hero", "work", "results", "testimonials", "founder", "engine", "services", "faq", "book"]);
+    expect(ids).toEqual(["hero", "work", "results", "testimonials", "founder", "engine", "services", "local", "faq", "book"]);
   });
 
   it("has one h1 with the headline", () => {
     renderIndex();
     const h1 = screen.getAllByRole("heading", { level: 1 });
     expect(h1).toHaveLength(1);
-    expect(h1[0]).toHaveTextContent(/Content that makes your expertise easier to see\./);
+    expect(h1[0]).toHaveTextContent(/Most content gets views\. Ours gets clients\./);
   });
 
   it("repeats the Book a Call CTA and every one points at the booking URL", () => {

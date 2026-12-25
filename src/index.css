@@ -2523,3 +2523,16 @@ span.funnel-wordmark .funnel-wordmark-dot { color: var(--f-accent, #c9382a); let
 @media (max-width: 640px) { .experience-stats { grid-template-columns: 1fr; gap: 28px; } .experience-number.experience-revenue { min-height: 0; font-size: clamp(28px, 8vw, 40px); } }
 
 .experience-number.experience-years { white-space: nowrap; font-size: clamp(32px, 4.7vw, 56px); line-height: 1.1; }
+
+/* Inline Calendly scheduler (final CTA) */
+.calendly-embed { width: 100%; max-width: 1000px; height: 700px; margin: 0 auto 36px; border: 1px solid var(--f-border2); border-radius: 14px; overflow: hidden; background: var(--f-surface); }
+@media (max-width: 700px) { .calendly-embed { height: 1000px; } }
+
+/* Book a shoot form */
+.shoot-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 760px; margin: 0 auto; text-align: left; }
+.shoot-form label { display: flex; flex-direction: column; gap: 8px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #b5b5ba; }
+.shoot-form input, .shoot-form select, .shoot-form textarea { background: var(--f-surface); border: 1px solid var(--f-border2); border-radius: 10px; padding: 12px 14px; color: #fff; font-size: 15px; letter-spacing: 0; text-transform: none; font-family: inherit; color-scheme: dark; }
+.shoot-form input:focus, .shoot-form select:focus, .shoot-form textarea:focus { outline: none; border-color: var(--f-accent); }
+.shoot-form-wide { grid-column: 1 / -1; }
+.shoot-form button { justify-self: center; margin-top: 8px; }
+@media (max-width: 700px) { .shoot-form { grid-template-columns: 1fr; } }

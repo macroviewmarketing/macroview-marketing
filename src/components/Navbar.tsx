@@ -12,8 +12,9 @@ export const Navbar = ({ scrolled }: NavbarProps) => (
   <nav className={`funnel-nav${scrolled ? " scrolled" : ""}`} aria-label="Primary">
     <div className="funnel-wrap funnel-nav-inner">
       <a
-        href="#hero"
+        href="/"
         onClick={(e) => {
+          if (window.location.pathname !== "/") return;
           e.preventDefault();
           scrollToSection("hero");
         }}

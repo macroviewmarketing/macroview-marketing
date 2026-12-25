@@ -13,7 +13,7 @@ describe("public and warm-client pages", () => {
     expect(container.querySelector(".offer-billing")).toBeNull();
     expect(container.textContent).not.toMatch(/\$497|\$600|\$1,000|\$1,600|\$1,700|\$2,800|\$4,500/);
     expect(container.querySelector('a[href*="client-options"]')).toBeNull();
-    expect(screen.getByRole("link", { name: "Explore our work" })).toHaveAttribute("href", "#work");
+    expect(screen.getByRole("link", { name: "See the work" })).toHaveAttribute("href", "#work");
   });
 
   it("retains pricing on the warm-client page and clears noindex after leaving", () => {

@@ -1,19 +1,19 @@
 import { Instagram } from "lucide-react";
 import { INSTAGRAM_URL, WHATSAPP_URL } from "@/data/config";
 import { IconWhatsApp } from "@/components/shared/SocialIcons";
-import { BookCallButton } from "./BookCallButton";
+import { CalendlyEmbed } from "./CalendlyEmbed";
 
 export const FinalCta = () => (
   <section id="book" className="funnel-final border-t border-[var(--f-border)]">
     <div className="funnel-wrap">
       <h2 className="funnel-final-title">
-        Bring your expertise. We'll help shape the content. <span className="funnel-accent">Find your next step.</span>
+        Your expertise deserves content that sells it. <span className="funnel-accent">Let's build it.</span>
       </h2>
       <p className="funnel-final-sub">
-        A 30-minute call to look at your offer, your content and your funnel, and where we'd start.
+        A 30-minute call. We'll look at your offer, your content and your funnel, and tell you exactly where we'd start.
       </p>
+      <CalendlyEmbed />
       <div className="funnel-cta-row !mt-0">
-        <BookCallButton />
         <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="funnel-btn funnel-btn-ghost">
           <IconWhatsApp />
           Contact me on WhatsApp
@@ -23,7 +23,7 @@ export const FinalCta = () => (
           Instagram
         </a>
       </div>
-      <p className="funnel-final-foot">Prefer to message first? WhatsApp and Instagram DMs go straight to us.</p>
+      <p className="funnel-final-foot">Rather message first? DM us on WhatsApp or Instagram.</p>
     </div>
   </section>
 );
