@@ -1,5 +1,13 @@
 import { ArrowRight } from "lucide-react";
 import { BOOK_CALL_URL } from "@/data/config";
+import { scrollToSection } from "@/hooks/useScrollDots";
+
+/** On pages with the inline calendar, scroll to it instead of opening Calendly in a new tab. */
+const scrollToCalendar = (e: { preventDefault: () => void }) => {
+  if (!document.getElementById("book-calendar")) return;
+  e.preventDefault();
+  scrollToSection("book");
+};
 
 interface BookCallButtonProps {
   label?: string;
@@ -12,6 +20,7 @@ export const BookCallButton = ({ label = "Book a Call", size = "md", className =
     href={BOOK_CALL_URL}
     target="_blank"
     rel="noopener noreferrer"
+    onClick={scrollToCalendar}
     className={`funnel-btn${size === "sm" ? " funnel-btn-sm" : ""} ${className}`}
   >
     {label}

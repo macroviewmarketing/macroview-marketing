@@ -9,6 +9,7 @@ import { WorkSection } from "@/components/funnel/WorkSection";
 import { TestimonialsSection } from "@/components/funnel/TestimonialsSection";
 import { FaqSection } from "@/components/funnel/FaqSection";
 import { ServicesSection } from "@/components/funnel/ServicesSection";
+import { LocalSection } from "@/components/funnel/LocalSection";
 import type { ReactNode } from "react";
 import { FinalCta } from "@/components/funnel/FinalCta";
 import { useScrollDots } from "@/hooks/useScrollDots";
@@ -29,6 +30,7 @@ const Index = ({ pricingContent }: { pricingContent?: ReactNode }) => {
         <FounderSection />
         <EngineSection />
         <ServicesSection />
+        <LocalSection />
         {pricingContent}
         <FaqSection />
         <FinalCta />

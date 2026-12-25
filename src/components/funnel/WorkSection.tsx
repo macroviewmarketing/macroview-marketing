@@ -130,8 +130,8 @@ export const WorkSection = () => {
   return (
   <section id="work" className="funnel-section border-t border-[var(--f-border)]">
     <div className="funnel-wrap">
-      <SectionIntro eyebrow="Selected Work" title={<>Different voices.<br />Formats that connect.</>}>
-        Choose a format and scroll through the examples.
+      <SectionIntro eyebrow="Selected Work" title={<>Built to stop the scroll.<br />Edited to close.</>}>
+        Pick a format.
       </SectionIntro>
       <div className="work-format-selector" role="group" aria-label="Video formats">
         {workGroups.map(item => <button key={item.name} type="button" aria-pressed={active === item.name} onClick={() => setActive(item.name)}>{item.name}</button>)}

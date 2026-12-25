@@ -33,6 +33,7 @@ export const Footer = () => {
             <Link to="/privacy-policy">Privacy</Link>
             <Link to="/terms-and-conditions">Terms</Link>
             <Link to="/refund-policy">Refunds</Link>
+            <Link to="/shoot">Book a Shoot</Link>
             <a href={BOOK_CALL_URL} target="_blank" rel="noopener noreferrer">Book a Call</a>
           </nav>
 

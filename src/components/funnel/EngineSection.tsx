@@ -7,14 +7,14 @@ export const EngineSection = () => (
   <section id="engine" className="funnel-section funnel-glow-top border-t border-[var(--f-border)]">
     <div className="funnel-wrap">
       <SectionIntro
-        eyebrow="The Mechanism"
+        eyebrow="How it works"
         title={
           <>
             Meet the <span className="funnel-accent">{BRAND_NAME} Engine.</span>
           </>
         }
       >
-        A clear handoff from your expertise to finished content, with a review cycle that informs the next batch.
+        You bring the expertise. We handle everything between the idea and the post.
       </SectionIntro>
 
       <ol className="funnel-steps">

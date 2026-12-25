@@ -1,19 +1,40 @@
-import { Clapperboard, Sprout, Compass } from "lucide-react";
+import { Clapperboard, Sprout, Compass, MapPin } from "lucide-react";
 import { SectionIntro } from "./SectionIntro";
 import { BookCallButton } from "./BookCallButton";
+import { scrollToSection } from "@/hooks/useScrollDots";
 
 export const ServicesSection = () => (
   <section id="services" className="funnel-section border-t border-[var(--f-border)]">
     <div className="funnel-wrap">
-      <SectionIntro eyebrow="How we can help" title="Content built around your business.">
-        Start with your goals, your audience and the work you need off your plate. We will recommend the right scope together.
+      <SectionIntro eyebrow="How we can help" title="Two ways to work with us.">
+        Send us your footage from anywhere in the world, or have us shoot it for you.
       </SectionIntro>
-      <div className="offer-grid">
-        <article className="offer-card"><Sprout className="service-icon" size={30} aria-hidden="true" /><h3>Organic content</h3><p>Research, scripts, edited reels and designed carousels that turn your expertise into a consistent content presence.</p></article>
-        <article className="offer-card"><Clapperboard className="service-icon" size={30} aria-hidden="true" /><h3>Video editing & ad creative</h3><p>Short-form videos, long-form edits and ad creative shaped around your footage, message and brand.</p></article>
-        <article className="offer-card"><Compass className="service-icon" size={30} aria-hidden="true" /><h3>Strategy & focused projects</h3><p>Content audits, strategy sprints and focused creative projects to address your next bottleneck.</p></article>
+
+      <div className="offer-grid offer-grid-two">
+        <article className="offer-card">
+          <p className="funnel-eyebrow">Done with you · Worldwide</p>
+          <h3>Coaches & personal brands</h3>
+          <p>You film. We handle everything else: strategy, scripts, editing and ad creative that turns what you know into booked calls.</p>
+          <ul style={{ listStyle: "none", paddingLeft: 0 }}>
+            <li><Sprout size={14} aria-hidden="true" style={{ display: "inline", marginRight: 6 }} />Organic content: research, scripts, reels and carousels</li>
+            <li><Clapperboard size={14} aria-hidden="true" style={{ display: "inline", marginRight: 6 }} />Video editing and ad creative from your footage</li>
+            <li><Compass size={14} aria-hidden="true" style={{ display: "inline", marginRight: 6 }} />Content audits, strategy sprints and focused projects</li>
+          </ul>
+          <BookCallButton label="Book a call" />
+        </article>
+
+        <article className="offer-card">
+          <p className="funnel-eyebrow">Done for you · On location</p>
+          <h3>Brands, businesses & events</h3>
+          <p>We plan it, shoot it and edit it. Reels, photos and event coverage, without you ever touching a camera.</p>
+          <ul style={{ listStyle: "none", paddingLeft: 0 }}>
+            <li><MapPin size={14} aria-hidden="true" style={{ display: "inline", marginRight: 6 }} />Business reels and photo shoots</li>
+            <li><MapPin size={14} aria-hidden="true" style={{ display: "inline", marginRight: 6 }} />Event coverage with fast highlight reels</li>
+            <li><MapPin size={14} aria-hidden="true" style={{ display: "inline", marginRight: 6 }} />Monthly content and marketing retainers</li>
+          </ul>
+          <a className="funnel-btn" href="#local" onClick={(e) => { e.preventDefault(); scrollToSection("local"); }}>See on-location services</a>
+        </article>
       </div>
-      <div className="funnel-cta-row" style={{ marginTop: 32 }}><BookCallButton label="Discuss your project" /></div>
     </div>
   </section>
 );

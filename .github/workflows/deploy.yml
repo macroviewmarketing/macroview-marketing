@@ -39,7 +39,7 @@ jobs:
 
       - name: Pre-render static entry points for known client-side routes
         run: |
-          for route in privacy-policy terms-and-conditions refund-policy; do
+          for route in privacy-policy terms-and-conditions refund-policy shoot; do
             mkdir -p "dist/$route"
             cp dist/index.html "dist/$route/index.html"
           done

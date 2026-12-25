@@ -40,8 +40,8 @@ export const TRADE_NAME = "Macroview Digital Marketing Services";
 export const LEGAL_ENTITY_NAME = "Mark Jason Jamison Marcelino";
 
 export const SITE_META = {
-  title: "Macroview | Organic Content & Ad Creative",
+  title: "Macroview | Content Studio for Coaches & Founders",
   description:
-    "Organic content packages, scripting, editing, carousels and ad creative for coaches and service businesses.",
+    "Macroview is a content studio for coaches and founders: strategy, scripts, filming and editing for content that turns attention into clients.",
   url: "https://www.macroviewmarketing.com",
 };

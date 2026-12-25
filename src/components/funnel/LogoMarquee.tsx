@@ -20,7 +20,7 @@ const Chip = ({ logo, copy }: { logo: ClientLogo; copy: boolean }) => (
 
 export const LogoMarquee = () => (
   <section aria-label="Clients" className="funnel-trust">
-    <p className="funnel-trust-label">Trusted by coaches, creators &amp; brands</p>
+    <p className="funnel-trust-label">The team behind the content of</p>
     <div className="funnel-marquee">
       {/* The list is rendered twice so the loop scrolls seamlessly; the copy is hidden from screen readers. */}
       {[false, true].map((copy) => (
