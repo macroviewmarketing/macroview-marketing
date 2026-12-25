@@ -5,7 +5,7 @@ export const OnSetAbroad = () => (
       <header className="funnel-intro">
         <p className="funnel-eyebrow">On set abroad</p>
         <h2 id="abroad-title" className="funnel-title">
-          Clients don’t hire us to press record. <span className="funnel-accent">They fly us out.</span>
+          Same standard. <span className="funnel-accent">Different time zone.</span>
         </h2>
         <p className="funnel-sub">Podcast days, content days and full productions, directed on location for the brands we work with.</p>
       </header>
