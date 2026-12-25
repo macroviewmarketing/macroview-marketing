@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, Volume2, VolumeX } from 'lucide-react';
 export interface MonitorScene {
   id: string;
   title: string;
@@ -16,7 +17,7 @@ export interface MonitorScene {
 /** Macroview shoot types, drawn as stylised frames. Lenses are focal lengths only: no brand names. */
 export const MONITOR_SCENES: MonitorScene[] = [
   { id: 'baguio', title: 'Baguio 2026', subtitle: 'Real footage · Shot, edited & graded by Marc', lens: '16mm f/1.4', exposure: 'Kodak Vision3 50D · 2383', timecode: '00:01:40:00', mood: 'dusk-cinema',
-    video: '/portfolio/baguio/baguio-loop.mp4', poster: '/portfolio/baguio/baguio-poster.jpg',
+    video: '/portfolio/baguio/baguio-loop.mp4', poster: '/portfolio/baguio/baguio-poster-loop.jpg',
     palette: { skyTop: '#161b26', skyBottom: '#3c2b21', horizon: '#c97a36', highlight: '#f2b705', midtone: '#5b3e2b', shadow: '#0c0d11', accent: '#e08e45' } },
   { id: 'brand', title: 'Brand & Business Shoot', subtitle: 'Product, team and space · One shoot day', lens: '35mm f/1.7', exposure: '24fps · 1/50s · ISO 800', timecode: '00:14:22:09', mood: 'dusk-cinema',
     palette: { skyTop: '#161b26', skyBottom: '#3c2b21', horizon: '#c97a36', highlight: '#f2b705', midtone: '#5b3e2b', shadow: '#0c0d11', accent: '#e08e45' } },
@@ -338,7 +339,18 @@ function renderCinemaFrame(
 export function CinemaMonitor() {
   const [activeSceneId, setActiveSceneId] = useState<string>(MONITOR_SCENES[0].id);
   const [gradeMode, setGradeMode] = useState<GradeMode>('graded');
-  const [aspectGuide, setAspectGuide] = useState<AspectGuide>('2.39:1');
+  const aspectGuide: AspectGuide = '16:9';
+  const [muted, setMuted] = useState(true);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const reelRef = useRef<HTMLDivElement | null>(null);
+  const scrollReel = (dir: number) => reelRef.current?.scrollBy({ left: dir * reelRef.current.clientWidth * 0.8, behavior: 'smooth' });
+  const toggleSound = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = !v.muted;
+    if (!v.muted) { v.currentTime = 0; void v.play(); }
+    setMuted(v.muted);
+  };
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const activeScene =
@@ -427,6 +439,7 @@ export function CinemaMonitor() {
         {activeScene.video && (
           <>
             <video
+              ref={videoRef}
               key={activeScene.video}
               className={`cine-video ${gradeMode === 'slog3' ? 'is-flat' : ''}`}
               src={activeScene.video}
@@ -437,8 +450,12 @@ export function CinemaMonitor() {
               playsInline
               preload="metadata"
               aria-hidden="true"
+              onPlay={(e) => setMuted(e.currentTarget.muted)}
             />
-            {aspectGuide !== '16:9' && <div className={`cine-guide cine-guide-${aspectGuide === '2.39:1' ? 'scope' : 'vertical'}`} aria-hidden="true" />}
+            <button type="button" className={`cine-sound${muted ? ' is-muted' : ''}`} onClick={toggleSound} aria-pressed={!muted} aria-label={muted ? 'Turn sound on' : 'Mute'}>
+              {muted ? <VolumeX aria-hidden size={16} /> : <Volume2 aria-hidden size={16} />}
+              <span>{muted ? 'Tap for sound' : 'Sound on'}</span>
+            </button>
           </>
         )}
 
@@ -461,23 +478,7 @@ export function CinemaMonitor() {
 
       {/* Framing Guides & Luma Waveform Row */}
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800/80 pt-3">
-        <div className="flex items-center gap-1.5" role="group" aria-label="Aspect ratio frame guide">
-          {(['2.39:1', '16:9', '9:16'] as AspectGuide[]).map((ratio) => (
-            <button
-              key={ratio}
-              type="button"
-              onClick={() => setAspectGuide(ratio)}
-              aria-pressed={aspectGuide === ratio}
-              className={`rounded-md px-2.5 py-1 font-mono text-xs tabular-nums whitespace-nowrap shrink-0 transition-colors ${
-                aspectGuide === ratio
-                  ? 'bg-zinc-800 text-[#e05a4c]'
-                  : 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200'
-              }`}
-            >
-              {ratio}
-            </button>
-          ))}
-        </div>
+        <span className="font-mono text-[11px] text-zinc-500">Pick a scene</span>
 
         <div className="flex items-center gap-3">
           <span className="font-mono text-[11px] tabular-nums text-zinc-400">
@@ -502,7 +503,9 @@ export function CinemaMonitor() {
       </div>
 
       {/* Scene Reel Switcher */}
-      <div className="mt-3 grid grid-cols-2 gap-1.5 sm:grid-cols-4" role="tablist" aria-label="Preview scenes">
+      <div className="cine-reel-wrap mt-3">
+      <button type="button" className="cine-reel-arrow" onClick={() => scrollReel(-1)} aria-label="Previous scenes"><ChevronLeft aria-hidden size={16} /></button>
+      <div ref={reelRef} className="cine-reel" role="tablist" aria-label="Preview scenes">
         {MONITOR_SCENES.map((scene) => {
           const isSelected = scene.id === activeScene.id;
           return (
@@ -511,8 +514,8 @@ export function CinemaMonitor() {
               type="button"
               role="tab"
               aria-selected={isSelected}
-              onClick={() => setActiveSceneId(scene.id)}
-              className={`rounded-lg border px-2.5 py-2 text-left transition-colors ${
+              onClick={(e) => { setActiveSceneId(scene.id); setMuted(true); e.currentTarget.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); }}
+              className={`cine-reel-item rounded-lg border px-2.5 py-2 text-left transition-colors ${
                 isSelected
                   ? 'border-[#c9382a]/70 bg-zinc-900 text-zinc-50'
                   : 'border-zinc-800/80 bg-zinc-950/60 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
@@ -525,6 +528,8 @@ export function CinemaMonitor() {
             </button>
           );
         })}
+      </div>
+      <button type="button" className="cine-reel-arrow" onClick={() => scrollReel(1)} aria-label="More scenes"><ChevronRight aria-hidden size={16} /></button>
       </div>
     </div>
   );

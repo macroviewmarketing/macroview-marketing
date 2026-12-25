@@ -7,6 +7,7 @@ import { CinemaMonitor } from "@/components/funnel/CinemaMonitor";
 import { FilmCredits } from "@/components/funnel/FilmCredits";
 import { BaguioFeature } from "@/components/funnel/BaguioFeature";
 import { OnSetAbroad } from "@/components/funnel/OnSetAbroad";
+import { LocalSection } from "@/components/funnel/LocalSection";
 import { FoundingShoots } from "@/components/funnel/FoundingShoots";
 import { IconWhatsApp } from "@/components/shared/SocialIcons";
 import { WHATSAPP_URL } from "@/data/config";
@@ -63,15 +64,15 @@ const ShootPage = () => {
             </h1>
             <p className="offer-hero-sub">Before we arrive, we've already written the hooks, planned every shot around what your buyer needs to see, and mapped which clip becomes which post. You leave with a month of content, not a hard drive of B-roll.</p>
             <div className="funnel-cta-row">
-              <a className="funnel-btn" href="#inquire" onClick={(e) => { e.preventDefault(); scrollToSection("inquire"); }}>Check your date</a>
+              <a className="funnel-btn funnel-btn-primary" href="#inquire" onClick={(e) => { e.preventDefault(); scrollToSection("inquire"); }}>Check your date</a>
             </div>
+            <div className="cine-monitor-wrap cine-monitor-hero"><CinemaMonitor /></div>
           </div>
         </section>
 
         <section id="difference" className="funnel-section border-t border-[var(--f-border)]">
           <div className="funnel-wrap">
             <SectionIntro eyebrow="Why it's different" title="A camera is easy to hire. Direction isn't." />
-            <div className="cine-monitor-wrap"><CinemaMonitor /></div>
             <BaguioFeature />
             <FilmCredits />
             <div className="offer-grid">
@@ -88,21 +89,7 @@ const ShootPage = () => {
 
         <OnSetAbroad />
 
-        <section id="types" className="funnel-section border-t border-[var(--f-border)]">
-          <div className="funnel-wrap">
-            <SectionIntro eyebrow="What we shoot" title="Pick your shoot.">
-              We bring a full production kit: camera, lenses, wireless audio, gimbal and lighting.
-            </SectionIntro>
-            <div className="offer-grid">
-              {SHOOT_TYPES.map(({ title, body }) => (
-                <article className="offer-card" key={title}>
-                  <h3>{title}</h3>
-                  <p>{body}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+        <LocalSection />
 
         <section id="founding" className="funnel-section border-t border-[var(--f-border)]">
           <div className="funnel-wrap"><FoundingShoots /></div>
@@ -129,7 +116,7 @@ const ShootPage = () => {
               </label>
               <label>Your name<input required value={form.name || ""} onChange={set("name")} /></label>
               <label className="shoot-form-wide">Anything else?<textarea rows={3} placeholder="Goals, references, number of people, deliverables" value={form.details || ""} onChange={set("details")} /></label>
-              <button type="submit" className="funnel-btn whatsapp-contact shoot-form-wide"><IconWhatsApp />Send on WhatsApp</button>
+              <button type="submit" className="funnel-btn funnel-btn-primary whatsapp-contact shoot-form-wide"><IconWhatsApp />Send on WhatsApp</button>
             </form>
           </div>
         </section>

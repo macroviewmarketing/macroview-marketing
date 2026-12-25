@@ -21,12 +21,23 @@ describe("<Navbar>", () => {
 
   it("offers WhatsApp next to Book a Call", () => {
     renderNavbar(false);
-    const links = screen.getAllByRole("link");
-    expect(links).toHaveLength(3);
+    expect(screen.getAllByRole("link")).toHaveLength(5);
+    expect(screen.getByRole("link", { name: "Personal brand" })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: "Shoots & business" })).toHaveAttribute("href", "/shoot");
     expect(screen.getByRole("link", { name: "Contact me on WhatsApp" })).toHaveAttribute("href", WHATSAPP_URL);
     const cta = screen.getByRole("link", { name: /book a call/i });
     expect(cta).toHaveAttribute("href", BOOK_CALL_URL);
     expect(cta).toHaveAttribute("target", "_blank");
+  });
+
+  it("swaps Book a call for Book a shoot on the shoots page", () => {
+    render(
+      <MemoryRouter initialEntries={["/shoot"]}>
+        <Navbar scrolled={false} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("link", { name: "Book a shoot" })).toHaveAttribute("href", "#inquire");
+    expect(screen.queryByRole("link", { name: /book a call/i })).toBeNull();
   });
 
   it("toggles the .scrolled class based on the prop", () => {

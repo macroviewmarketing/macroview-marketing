@@ -1,7 +1,7 @@
 import { Clapperboard, Sprout, Compass, MapPin } from "lucide-react";
 import { SectionIntro } from "./SectionIntro";
 import { BookCallButton } from "./BookCallButton";
-import { scrollToSection } from "@/hooks/useScrollDots";
+import { Link } from "react-router-dom";
 
 export const ServicesSection = () => (
   <section id="services" className="funnel-section border-t border-[var(--f-border)]">
@@ -32,7 +32,7 @@ export const ServicesSection = () => (
             <li><MapPin size={14} aria-hidden="true" style={{ display: "inline", marginRight: 6 }} />Event coverage with fast highlight reels</li>
             <li><MapPin size={14} aria-hidden="true" style={{ display: "inline", marginRight: 6 }} />Monthly content and marketing retainers</li>
           </ul>
-          <a className="funnel-btn funnel-btn-ghost" href="#local" onClick={(e) => { e.preventDefault(); scrollToSection("local"); }}>See on-location services</a>
+          <Link className="funnel-btn funnel-btn-ghost" to="/shoot">See shoots &amp; business</Link>
         </article>
       </div>
     </div>
