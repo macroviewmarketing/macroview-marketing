@@ -2563,3 +2563,20 @@ span.funnel-wordmark .funnel-wordmark-dot { color: var(--f-accent, #c9382a); let
 .experience-number,
 .experience-number.experience-years,
 .experience-number.experience-revenue { font-size: clamp(36px, 4.6vw, 60px); line-height: 1.1; min-height: 0; }
+
+/* Cine grade monitor (ported from the Miko portfolio) */
+.cine-monitor-wrap { max-width: 860px; margin: 0 auto 48px; }
+
+/* Client results: one row, same scale as the experience stats */
+.result-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; text-align: center; }
+.result-item { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.experience-number.result-number { color: var(--f-accent); white-space: nowrap; }
+.result-label { color: var(--f-gray); font-size: 15px; line-height: 1.5; max-width: 260px; min-height: 3em; }
+.result-client { display: inline-flex; align-items: center; gap: 12px; margin-top: 18px; padding: 8px 16px 8px 8px; border: 1px solid var(--f-border2); border-radius: 100px; text-align: left; transition: border-color 0.2s ease; }
+.result-client:hover { border-color: rgba(255, 255, 255, 0.35); }
+.result-client .funnel-client-portrait { width: 40px; height: 40px; }
+.result-client .funnel-client-portrait img { width: 137px; left: -4px; top: -5px; }
+.result-client-text { display: flex; flex-direction: column; min-width: 0; }
+.result-client-name { font-size: 14px; font-weight: 600; color: #fff; }
+.result-client-meta { font-size: 12px; color: var(--f-muted); white-space: nowrap; }
+@media (max-width: 760px) { .result-row { grid-template-columns: 1fr; gap: 40px; } .result-label { min-height: 0; } }

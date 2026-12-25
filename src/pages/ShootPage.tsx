@@ -3,6 +3,7 @@ import { PenLine, Clapperboard, Layers } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SectionIntro } from "@/components/funnel/SectionIntro";
+import { CinemaMonitor } from "@/components/funnel/CinemaMonitor";
 import { IconWhatsApp } from "@/components/shared/SocialIcons";
 import { WHATSAPP_URL } from "@/data/config";
 import { useScrollDots, scrollToSection } from "@/hooks/useScrollDots";
@@ -66,6 +67,7 @@ const ShootPage = () => {
         <section id="difference" className="funnel-section border-t border-[var(--f-border)]">
           <div className="funnel-wrap">
             <SectionIntro eyebrow="Why it's different" title="A camera is easy to hire. Direction isn't." />
+            <div className="cine-monitor-wrap"><CinemaMonitor /></div>
             <div className="offer-grid">
               {DIFFERENCE.map(({ icon: Icon, title, body }) => (
                 <article className="offer-card" key={title}>

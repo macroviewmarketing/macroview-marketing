@@ -1,5 +1,6 @@
 import { Camera, PartyPopper, Megaphone } from "lucide-react";
 import { SectionIntro } from "./SectionIntro";
+import { CinemaMonitor } from "./CinemaMonitor";
 import { WHATSAPP_URL } from "@/data/config";
 import { IconWhatsApp } from "@/components/shared/SocialIcons";
 
@@ -30,6 +31,7 @@ export const LocalSection = () => (
       <SectionIntro eyebrow="On location" title="Your business is premium. Your content should look it.">
         We show up, direct the shoot and handle every edit, so your content finally matches the quality of what you sell.
       </SectionIntro>
+      <div className="cine-monitor-wrap"><CinemaMonitor /></div>
       <div className="offer-grid">
         {LOCAL_SERVICES.map(({ icon: Icon, title, body, items }) => (
           <article className="offer-card" key={title}>
