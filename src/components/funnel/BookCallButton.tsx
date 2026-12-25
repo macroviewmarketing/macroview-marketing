@@ -21,10 +21,10 @@ export const BookCallButton = ({ label = "Book a Call", size = "md", className =
     target="_blank"
     rel="noopener noreferrer"
     onClick={scrollToCalendar}
-    className={`funnel-btn${size === "sm" ? " funnel-btn-sm" : ""} ${className}`}
+    className={`funnel-btn funnel-btn-primary${size === "sm" ? " funnel-btn-sm" : ""} ${className}`}
   >
     {label}
-    {size === "md" && <ArrowRight aria-hidden className="h-3.5 w-3.5" />}
+    {size === "md" && <ArrowRight aria-hidden className="h-4 w-4" />}
   </a>
 );
 
