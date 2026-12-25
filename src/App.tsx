@@ -10,10 +10,16 @@ import TermsAndConditions from "./pages/TermsAndConditions.tsx";
 import RefundPolicy from "./pages/RefundPolicy.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import ShootPage from "./pages/ShootPage.tsx";
+import { useInteractionMotion } from "./hooks/useInteractionMotion";
 
 const ClientOptions = lazy(() => import("./pages/ClientOptions"));
 
 const queryClient = new QueryClient();
+
+const MotionLayer = () => {
+  useInteractionMotion();
+  return null;
+};
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -21,6 +27,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <MotionLayer />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/client-options/" element={<Suspense fallback={<p role="status">Loading options...</p>}><ClientOptions /></Suspense>} />
