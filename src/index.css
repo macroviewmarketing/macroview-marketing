@@ -2525,7 +2525,7 @@ span.funnel-wordmark .funnel-wordmark-dot { color: var(--f-accent, #c9382a); let
 .experience-number.experience-years { white-space: nowrap; font-size: clamp(32px, 4.7vw, 56px); line-height: 1.1; }
 
 /* Inline Calendly scheduler (final CTA) */
-.calendly-embed { width: 100%; max-width: 1000px; height: 700px; margin: 0 auto 36px; border: 1px solid var(--f-border2); border-radius: 14px; overflow: hidden; background: var(--f-surface); }
+.calendly-embed { width: 100%; max-width: 1000px; height: 680px; margin: 0 auto 40px; }
 @media (max-width: 700px) { .calendly-embed { height: 1000px; } }
 
 /* Book a shoot form */
@@ -2536,3 +2536,30 @@ span.funnel-wordmark .funnel-wordmark-dot { color: var(--f-accent, #c9382a); let
 .shoot-form-wide { grid-column: 1 / -1; }
 .shoot-form button { justify-self: center; margin-top: 8px; }
 @media (max-width: 700px) { .shoot-form { grid-template-columns: 1fr; } }
+
+/* ============================================================
+   HIERARCHY PASS
+   Red is reserved for: headline accent words, primary CTAs and
+   key client results. Everything supporting is neutral.
+   Buttons: primary = solid red pill; secondary = neutral outline.
+   Type scale: H1 > section title > card/step title > body 16 > small 14 > label 11.
+   ============================================================ */
+.funnel-eyebrow { font-size: 11px; letter-spacing: 0.2em; color: var(--f-gray); }
+.funnel-sub { font-size: 16px; color: var(--f-gray); }
+.offer-card p, .offer-card li { font-size: 15px; }
+.offer-card h3 { font-size: 21px; }
+
+.funnel-btn-ghost { border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; }
+.funnel-btn-ghost:hover { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.4); box-shadow: none; }
+
+/* Engine: icon marks, step label, calmer titles */
+.funnel-step-icon { background: #0d0d0d; border: 1px solid rgba(201, 56, 42, 0.55); box-shadow: 0 0 36px rgba(201, 56, 42, 0.18); color: var(--f-accent-l); }
+.funnel-step-icon svg { width: 38%; height: 38%; }
+.funnel-step-index { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--f-accent); margin-bottom: 8px; }
+.funnel-step-title { font-size: clamp(22px, 2.4vw, 28px); margin-bottom: 10px; }
+.funnel-step-tags { color: var(--f-muted); font-size: 11px; letter-spacing: 0.14em; }
+
+/* Stats: one size for all three */
+.experience-number,
+.experience-number.experience-years,
+.experience-number.experience-revenue { font-size: clamp(36px, 4.6vw, 60px); line-height: 1.1; min-height: 0; }

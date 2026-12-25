@@ -12,7 +12,7 @@ export const FunnelHero = ({ showPricing = false }: { showPricing?: boolean }) =
       </h1>
       <p className="offer-hero-sub">Macroview is the creative team behind coaches and founders who sell through content. Strategy, scripts, filming and editing from people who understand the sale, not just the timeline.</p>
       <div className="funnel-cta-row">
-        <a className="funnel-btn" href={showPricing ? "#packages" : "#work"} onClick={(e) => { e.preventDefault(); scrollToSection(showPricing ? "packages" : "work"); }}>{showPricing ? "Explore packages" : "See the work"}</a>
+        <a className="funnel-btn funnel-btn-ghost" href={showPricing ? "#packages" : "#work"} onClick={(e) => { e.preventDefault(); scrollToSection(showPricing ? "packages" : "work"); }}>{showPricing ? "Explore packages" : "See the work"}</a>
         <BookCallButton />
       </div>
     </div>

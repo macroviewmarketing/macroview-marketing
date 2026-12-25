@@ -14,6 +14,6 @@ export const CalendlyEmbed = () => {
   }, []);
 
   if (!BOOKING_URL) return null;
-  const url = `${BOOKING_URL}?hide_gdpr_banner=1&background_color=0a0a0a&text_color=ffffff&primary_color=c9382a`;
+  const url = `${BOOKING_URL}?hide_gdpr_banner=1&hide_event_type_details=1&hide_landing_page_details=1&background_color=0a0a0a&text_color=ffffff&primary_color=c9382a`;
   return <div id="book-calendar" className="calendly-inline-widget calendly-embed" data-url={url} />;
 };
