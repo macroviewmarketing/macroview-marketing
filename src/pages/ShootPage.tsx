@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { SectionIntro } from "@/components/funnel/SectionIntro";
 import { CinemaMonitor } from "@/components/funnel/CinemaMonitor";
 import { FilmCredits } from "@/components/funnel/FilmCredits";
+import { BaguioFeature } from "@/components/funnel/BaguioFeature";
 import { FoundingShoots } from "@/components/funnel/FoundingShoots";
 import { IconWhatsApp } from "@/components/shared/SocialIcons";
 import { WHATSAPP_URL } from "@/data/config";
@@ -70,6 +71,7 @@ const ShootPage = () => {
           <div className="funnel-wrap">
             <SectionIntro eyebrow="Why it's different" title="A camera is easy to hire. Direction isn't." />
             <div className="cine-monitor-wrap"><CinemaMonitor /></div>
+            <BaguioFeature />
             <FilmCredits />
             <div className="offer-grid">
               {DIFFERENCE.map(({ icon: Icon, title, body }) => (
